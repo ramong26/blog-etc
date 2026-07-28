@@ -1,13 +1,35 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
+import { JetBrains_Mono } from 'next/font/google';
 
 import './globals.css';
 
 import RootProvider from './provider/RootProvider';
 
-const inter = Inter({
+const pretendard = localFont({
+  src: [
+    {
+      path: '../shared/styles/fonts/Pretendard-Regular.subset.woff2',
+      weight: '400',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-Medium.subset.woff2',
+      weight: '500',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-SemiBold.subset.woff2',
+      weight: '600',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-Bold.subset.woff2',
+      weight: '700',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-ExtraBold.subset.woff2',
+      weight: '800',
+    },
+  ],
   variable: '--font-inter',
-  subsets: ['latin'],
 });
 
 const jetBrainsMono = JetBrains_Mono({
@@ -28,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${pretendard.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <RootProvider>{children}</RootProvider>
