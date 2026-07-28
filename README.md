@@ -1,47 +1,104 @@
 # blog-etc
 
-블로그, 프로젝트, 이력서 등 서비스 개발을 위한 터보레포입니다.
+개발 기록, 프로젝트, 이력서를 한곳에서 보여주는 개인 기술 블로그이자 풀스택 학습 프로젝트입니다.
+
+## 제품 방향
+
+- 실제 운영하는 개인 기술 블로그를 우선합니다.
+- 첫 공개에서는 방문자가 글을 안정적으로 읽는 경험에 집중합니다.
+- 게시글, 프로젝트, 이력서는 Git으로 관리 가능한 MDX를 원본으로 사용합니다.
+- NestJS와 PostgreSQL은 이후 좋아요, 댓글 등 상호작용 기능에 사용합니다.
+- 백엔드 장애가 게시글 열람을 막지 않도록 콘텐츠와 상호작용을 분리합니다.
+
+## 첫 공개 범위
+
+포함:
+
+- 전면 재디자인
+- 반응형 홈, 게시글 목록, 게시글 상세
+- MDX 게시글 작성과 정적 렌더링
+- 코드 블록, 이미지, 태그, 작성일과 수정일
+- 기본 메타데이터, sitemap, robots.txt, Open Graph
+- 실제 게시글 콘텐츠
+- 배포 및 최소 검증
+
+제외:
+
+- 좋아요와 댓글
+- 회원가입과 로그인
+- 관리자 페이지와 웹 에디터
+- 조회수 집계
+- 복잡한 검색과 추천
 
 ## 저장소 구조
 
 ```text
-├─ backend/      # NestJS
-├─ frontend/     # Next.js 16(App Router) 웹 앱
-└─ package/      # 공통 타입/유틸 패키지
+├─ frontend/     # Next.js App Router 웹 앱과 MDX 콘텐츠
+├─ backend/      # NestJS 상호작용 API, 첫 공개 이후 사용
+└─ package/      # 공통 UI와 Tailwind 설정
 ```
 
 ## 기술 스택
 
-- Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS v4, ESLint
-- Backend: NestJS
-- package: 공통 타입/유틸 패키지 분리 예정
+- Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS v4
+- Content: MDX
+- Backend: NestJS, TypeORM, PostgreSQL
+- Workspace: pnpm, Turborepo
 
-## 빠른 시작
+## 개발 일정
 
-기본 실행 주소: `http://localhost:3000`
+목표 기간: 2026-07-25 ~ 2026-08-09
+
+### 1단계: 범위와 콘텐츠 확정
+
+- 공개 메뉴와 정보 구조 확정
+- 기존 staged 상세 페이지 작업을 보존 브랜치에 남김
+- 실제 게시글, 프로젝트, 프로필 콘텐츠 준비
+- MDX frontmatter와 URL 규칙 확정
+
+완료 조건: 실제 콘텐츠로 홈, 목록, 상세 화면을 설계할 수 있습니다.
+
+### 2단계: 전면 재디자인
+
+- 색상, 타이포그래피, 간격 토큰 정리
+- 모바일과 데스크톱 화면 설계
+- 홈, 게시글 목록, 게시글 상세 구현
+- 기존 고정형 좌우 사이드바 제거 또는 반응형 재구성
+
+완료 조건: 핵심 세 화면이 실제 콘텐츠로 모바일과 데스크톱에서 동작합니다.
+
+### 3단계: MDX와 공개 준비
+
+- MDX 로더와 콘텐츠 조회 구현
+- 코드 블록, 이미지, 외부 링크 렌더링
+- 404와 빈 상태 처리
+- 메타데이터, sitemap, robots.txt 구성
+- lint, build, 핵심 경로 수동 검증
+
+완료 조건: 백엔드 없이 게시글 목록과 상세를 열람하고 배포할 수 있습니다.
+
+### 이후 단계
+
+1. 프로젝트와 이력서 페이지 추가
+2. NestJS 게시글 상호작용 API 정리
+3. 익명 좋아요와 중복 방지
+4. 인증, 스팸 차단, 관리 정책을 포함한 댓글
 
 ## 스크립트
 
-`frontend` 기준:
+```bash
+pnpm dev
+pnpm build
+pnpm lint
+pnpm test
+```
 
-- `pnpm dev`: 개발 서버 실행
-- `pnpm build`: 프로덕션 빌드
-- `pnpm start`: 빌드 결과 실행
-- `pnpm lint`: ESLint 검사
+## 완료 정의
 
-## 개발 원칙(요약)
+- 실제 게시글이 MDX로 저장되어 있습니다.
+- 방문자가 모바일과 데스크톱에서 목록과 상세를 읽을 수 있습니다.
+- 존재하지 않는 메뉴나 빈 링크가 노출되지 않습니다.
+- 프로덕션 빌드가 성공합니다.
+- 공개 URL에서 주요 경로와 메타데이터를 확인할 수 있습니다.
 
-- 아키텍처/협업 규칙은 `frontend` 내부 문서를 우선합니다.
-- PR 머지는 스쿼시 머지를 기본으로 사용합니다.
-- 코드 리뷰는 AI 리뷰를 포함해 확인 후 머지합니다.
-
-자세한 내용:
-
-- `frontend/ARCHITECTURE.md`
-- `frontend/CONTRIBUTING.md`
-
-## 현재 상태
-
-- `frontend`: create-next-app 초기 템플릿 기반 상태
-- `backend`:
-- `package`:
+세부 프론트엔드 원칙은 `frontend/ARCHITECTURE.md`, 작업 규칙은 각 `AGENTS.md`를 따릅니다.
