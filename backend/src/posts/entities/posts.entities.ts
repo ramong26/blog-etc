@@ -16,10 +16,6 @@ export class Post {
     @IsNotEmptyString()
     description?: string;
 
-    @Column('text')
-    @IsNotEmptyString()
-    content!: string;
-
     @Column('text', { array: true, nullable: true })
     tags?: string[];
 

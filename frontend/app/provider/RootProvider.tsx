@@ -12,8 +12,7 @@ export default function RootProvider({
   useEffect(() => {
     const healthCheck = async () => {
       try {
-        const response = await getHealth();
-        console.info('서버 상태:', response.status);
+        await getHealth();
       } catch (error) {
         console.warn(error);
       }
