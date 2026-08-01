@@ -30,7 +30,7 @@
 frontend/
 ├─ app/
 │  ├─ (main)/
-│  │  ├─ landing/
+│  │  ├─ home/
 │  │  ├─ posts/
 │  │  └─ projects/
 │  ├─ shared/
@@ -38,10 +38,10 @@ frontend/
 │  ├─ layout.tsx
 │  └─ page.tsx
 ├─ page/
-│  ├─ home/
+│  ├─ landing/
 │  │  ├─ model/
 │  │  └─ ui/
-│  ├─ landing/
+│  ├─ home/
 │  │  └─ ui/
 │  └─ posts/
 │     ├─ model/

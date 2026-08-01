@@ -8,7 +8,7 @@ import { ROUTES } from '@/shared/constants/route';
 export const HEADER_MENU = [
   {
     label: 'HOME',
-    href: ROUTES.LANDING,
+    href: ROUTES.HOME,
   },
   {
     label: 'POSTS',
