@@ -1,3 +1,12 @@
+import {
+  FileTextIcon,
+  FileUserIcon,
+  FolderKanbanIcon,
+  HouseIcon,
+  NotebookPenIcon,
+} from 'lucide-react';
+
+import { GithubIcon } from '@/shared/assets/icons';
 import { ROUTES } from '@/shared/constants/route';
 
 /**
@@ -7,26 +16,47 @@ import { ROUTES } from '@/shared/constants/route';
  */
 export const HEADER_MENU = [
   {
-    label: 'HOME',
+    label: 'Home',
     href: ROUTES.HOME,
+    icon: HouseIcon,
+    color: 'text-blue-500',
+    tooltipColor: 'bg-blue-500',
   },
   {
-    label: 'POSTS',
+    label: 'Posts',
     href: ROUTES.POSTS,
+    icon: FileTextIcon,
+    color: 'text-foreground',
+    tooltipColor: 'bg-foreground',
   },
   {
-    label: 'NOTES',
+    label: 'Notes',
     href: ROUTES.NOTES,
+    icon: NotebookPenIcon,
+    color: 'text-foreground',
+    tooltipColor: 'bg-foreground',
   },
   {
-    label: 'PROJECTS',
+    label: 'Projects',
     href: ROUTES.PROJECTS,
+    icon: FolderKanbanIcon,
+    color: 'text-foreground',
+    tooltipColor: 'bg-foreground',
   },
   {
-    label: 'RESUME',
+    label: 'Resume',
     href: ROUTES.RESUME,
+    icon: FileUserIcon,
+    color: 'text-foreground',
+    tooltipColor: 'bg-foreground',
+  },
+  {
+    label: 'Github',
+    href: 'https://github.com/ramong26',
+    icon: GithubIcon,
+    color: 'text-foreground',
+    tooltipColor: 'bg-foreground',
   },
 ];
 
-type HeaderMenuType = typeof HEADER_MENU;
-export type HeaderMenuItemType = HeaderMenuType[number];
+export type HeaderMenuType = typeof HEADER_MENU;

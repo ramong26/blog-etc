@@ -1,1 +1,43 @@
-@import '@repo/tailwind-config';
+@import 'tailwindcss';
+@import '../shared/styles/tokens.css';
+@import '../shared/styles/colors.css';
+
+@source '../../package/ui/src/**/*.{ts,tsx}';
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 62.5%;
+    -webkit-app-region: no-drag;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply font-sans text-14;
+    background-color: #fffafa;
+    color: #111111;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  a,
+  img {
+    -webkit-user-drag: none;
+  }
+
+  img {
+    @apply select-none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -6,21 +6,21 @@ import { Slot } from 'radix-ui';
 import { cn } from './lib/cn';
 
 const buttonVariants = cva(
-  "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "focus-visible:border-[#003cff] focus-visible:ring-[#003cff]/50 aria-invalid:border-[#c1121f] aria-invalid:ring-[#c1121f]/20 dark:aria-invalid:ring-[#c1121f]/40 inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
           'border-2 border-black bg-transparent text-black hover:bg-black hover:text-white',
         destructive:
-          'bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40 text-white',
+          'bg-[#c1121f] hover:bg-[#c1121f]/90 focus-visible:ring-[#c1121f]/20 dark:bg-[#c1121f]/60 dark:focus-visible:ring-[#c1121f]/40 text-white',
         outline:
-          'bg-background hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 border shadow-xs',
+          'bg-[#fffafa] hover:bg-[#fff36d] hover:text-[#111111] dark:border-[#d8d8d8] dark:bg-[#d8d8d8]/30 dark:hover:bg-[#d8d8d8]/50 border shadow-xs',
         secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+          'bg-[#ebebeb] text-[#111111] hover:bg-[#ebebeb]/80',
         ghost:
-          'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'hover:bg-[#fff36d] hover:text-[#111111] dark:hover:bg-[#fff36d]/50',
+        link: 'text-[#111111] underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',

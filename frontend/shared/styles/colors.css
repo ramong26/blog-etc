@@ -1,0 +1,13 @@
+@theme inline {
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+
+}
+
+
+@layer base {
+  :root {
+    --border: #c9c9c9;
+    --foreground: #1a1a1a;
+  }
+}
