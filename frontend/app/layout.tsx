@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import { JetBrains_Mono } from 'next/font/google';
 
 import './globals.css';
 
@@ -29,12 +28,7 @@ const pretendard = localFont({
       weight: '800',
     },
   ],
-  variable: '--font-inter',
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
+  variable: '--font-af-source',
 });
 
 export const metadata: Metadata = {
@@ -50,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${pretendard.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${pretendard.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <RootProvider>{children}</RootProvider>

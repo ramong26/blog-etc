@@ -15,4 +15,5 @@ node_modules
 
 # build cache
 dist/
+/backend/.dist/
 .turbo/

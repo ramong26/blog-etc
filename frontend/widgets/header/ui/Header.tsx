@@ -3,44 +3,49 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { cn } from '@repo/ui';
+import { cn } from '@/shared/lib/cn';
 
-import { HEADER_MENU, HeaderMenuItemType } from '../model/header-menu';
+import {
+  HEADER_MENU,
+  HeaderMenuItemType,
+  HeaderMenuType,
+} from '../model/header-menu';
 
 export function Header() {
-  const pathName = usePathname();
-
   return (
-    <header className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center justify-end px-100 py-8">
-      <nav className="flex w-fit max-w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/20 p-2 whitespace-nowrap backdrop-blur-sm">
-        {HEADER_MENU.map((menuItem) => (
-          <HeaderMenu
-            key={menuItem.href}
-            item={menuItem}
-            isActive={pathName === menuItem.href}
-          />
-        ))}
+    <header className="sticky top-0 mx-auto flex w-3xl bg-white py-4 transition-all duration-200">
+      <nav className="flex w-fit max-w-full items-center justify-start gap-2 whitespace-nowrap">
+        <HeaderMenu item={HEADER_MENU} />
       </nav>
     </header>
   );
 }
 
 interface HeaderMenuProps {
-  item: HeaderMenuItemType;
-  isActive: boolean;
+  item: HeaderMenuType;
 }
-function HeaderMenu({ item, isActive }: HeaderMenuProps) {
+function HeaderMenu({ item }: HeaderMenuProps) {
+  const pathName = usePathname();
+
   return (
-    <Link
-      href={item.href}
-      className={cn(
-        'relative px-3 py-2 text-2xl font-light text-white/70 transition-colors duration-200',
-        'after:absolute after:top-1/2 after:right-0 after:h-5 after:w-px after:-translate-y-1/2 after:bg-white/30 last:after:hidden',
-        'hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none',
-        isActive && 'text-white',
-      )}
-    >
-      {item.label}
-    </Link>
+    <>
+      {item.map((menuItem: HeaderMenuItemType) => (
+        <Link
+          key={menuItem.href + menuItem.label}
+          href={menuItem.href}
+          className={cn(
+            'relative text-center text-body-sm transition-all duration-200',
+            'before:absolute before:right-2 before:bottom-0 before:left-2 before:h-px before:origin-left before:scale-x-0 before:bg-dusk before:transition-transform before:duration-200 hover:before:scale-x-100 focus-visible:before:scale-x-100 md:before:right-3 md:before:left-3',
+            'hover:text-dusk focus-visible:text-dusk focus-visible:ring-2',
+            'px-2 py-1.5 md:px-3 md:py-2',
+            pathName === menuItem.href
+              ? 'font-semibold text-twilight'
+              : 'font-medium text-ash',
+          )}
+        >
+          {menuItem.label}
+        </Link>
+      ))}
+    </>
   );
 }

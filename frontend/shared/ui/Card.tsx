@@ -1,13 +1,13 @@
 import * as React from 'react';
 
-import { cn } from './lib/cn';
+import { cn } from '@/shared/lib/cn';
 
 function CardRoot({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card"
       className={cn(
-        'text-card-foreground flex flex-col gap-6 border bg-transparent py-6 shadow-sm',
+        'flex flex-col gap-6 border border-mist bg-paper py-6 text-graphite shadow-sm',
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-title"
-      className={cn('leading-none font-semibold', className)}
+      className={cn('font-ppmondwest font-normal', className)}
       {...props}
     />
   );
@@ -42,7 +42,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-description"
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn('font-af text-subheading text-ash', className)}
       {...props}
     />
   );

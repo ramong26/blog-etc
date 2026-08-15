@@ -1,6 +1,5 @@
-'use client';
-
 import { Header } from '@/widgets/header';
+import { Main } from '@/widgets/main';
 
 import QueryProvider from '../provider/MainProvider';
 
@@ -10,10 +9,8 @@ interface MainLayoutProps {
 export default function MainLayout({ children }: MainLayoutProps) {
   return (
     <QueryProvider>
-      <div className="flex min-h-screen w-full flex-col">
-        <Header />
-        {children}
-      </div>
+      <Header />
+      <Main> {children}</Main>
     </QueryProvider>
   );
 }

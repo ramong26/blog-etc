@@ -12,6 +12,7 @@ const config_1 = require("@nestjs/config");
 const typeorm_1 = require("@nestjs/typeorm");
 const posts_module_1 = require("./posts/posts.module");
 const database_options_factory_1 = require("./database/database-options.factory");
+const health_module_1 = require("./health/health.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -26,6 +27,7 @@ exports.AppModule = AppModule = __decorate([
                 useClass: database_options_factory_1.DatabaseOptionsFactory,
             }),
             posts_module_1.PostsModule,
+            health_module_1.HealthModule,
         ],
     })
 ], AppModule);

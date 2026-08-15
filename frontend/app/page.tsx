@@ -1,5 +1,5 @@
-import { LandingPage } from '@/page/landing';
+import { redirect } from 'next/navigation';
 
 export default function Landing() {
-  return <LandingPage />;
+  return redirect('/home');
 }

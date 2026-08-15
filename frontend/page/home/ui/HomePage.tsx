@@ -2,14 +2,9 @@ import Image from 'next/image';
 
 export function HomePage() {
   return (
-    <div className="relative h-screen w-full">
-      <Image
-        src="/test2.png"
-        alt="homepage"
-        fill
-        className="object-cover"
-        priority
-      />
-    </div>
+    <>
+      <div className="">gdgdgdgd</div>
+      <h1 className="text-heading-lg">제목</h1>
+    </>
   );
 }
