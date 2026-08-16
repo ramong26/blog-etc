@@ -1,15 +1,28 @@
 @theme {
+  /* 자연스러운 하얀색 */
   --color-parchment: #fefffc;
+  /* 하얀색 */
   --color-paper: #ffffff;
+  /* 하얀색(노랑 섞인) */
   --color-linen: #f9faf7;
+  /* 자연스러운 검은색 */
   --color-ink-black: #171717;
+  /* 덜 검은색 */
   --color-graphite: #2c2c2c;
+  /* 차콜 검은색 */
   --color-charcoal: #444141;
+  /* 검은색에 가까운 회색 */
   --color-ash: #646464;
+  /* 회색 */
   --color-fog: #b4b8b4;
+  /* 흰색에 가까운 회색 */
   --color-mist: #dee2de;
+  /* 검은색(보라색 섞인) */
   --color-twilight: #282834;
+  /* 검은색(파랑 섞인) */
   --color-dusk: #1f1f29;
+  /* 형광 하늘 */
   --color-signal-blue: #41a1cf;
+  /* 형광 파랑 */
   --color-cerulean: #0081c0;
 }
