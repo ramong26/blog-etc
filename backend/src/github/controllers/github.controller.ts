@@ -5,8 +5,8 @@ import { GithubService } from '../services/github.service';
 export class GithubController {
     constructor(private readonly githubService: GithubService) {}
 
-    @Get('profile')
+    @Get('profile-overview')
     getProfile() {
-        return this.githubService.getProfile();
+        return this.githubService.getProfileOverview();
     }
 }

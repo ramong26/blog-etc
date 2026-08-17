@@ -3,8 +3,6 @@ import localFont from 'next/font/local';
 
 import './globals.css';
 
-import RootProvider from './provider/RootProvider';
-
 const pretendard = localFont({
   src: [
     {
@@ -42,13 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${pretendard.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <RootProvider>{children}</RootProvider>
-      </body>
+    <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
