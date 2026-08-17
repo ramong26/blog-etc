@@ -1,12 +1,14 @@
-import { PostList } from '../model/posts-type';
+import ky from 'ky';
 
-export const getPostList = async (): Promise<PostList[]> => {
-  const response = await fetch('/api/posts');
+import type { PostListRes } from '../model/posts-type';
 
-  if (!response.ok) {
-    throw new Error('게시글을 불러오지 못했습니다.');
-  }
-
-  const data = await response.json();
-  return data;
+export const getPostList = async (): Promise<PostListRes[]> => {
+  return ky
+    .post('/api/posts', {
+      json: {
+        page: 1,
+        limit: 10,
+      },
+    })
+    .json<PostListRes[]>();
 };

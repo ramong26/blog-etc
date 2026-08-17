@@ -135,6 +135,23 @@ export class GithubService {
         };
     }
 
+    // 깃허브 api 에러 처리
+    private githubProfileApiError(response: Response): never {
+        if (response.status === 403) {
+            throw new BadGatewayException('GitHub Forbidden');
+        }
+
+        if (response.status === 401) {
+            throw new BadGatewayException('GitHub Requires authentication');
+        }
+
+        if (response.status === 304) {
+            throw new BadGatewayException('GitHub Not modified');
+        }
+
+        throw new BadGatewayException(`GitHub API error: ${response.status} ${response.statusText}`);
+    }
+
     // 타입가드: 깃허브 api에서 가져온 프로필 정보가 GithubUserRes 타입인지 확인
     private isGithubUserRes(value: unknown): value is GithubUserRes {
         if (!value || typeof value !== 'object') {
@@ -199,21 +216,5 @@ export class GithubService {
                 );
             })
         );
-    }
-
-    private githubProfileApiError(response: Response): never {
-        if (response.status === 403) {
-            throw new BadGatewayException('GitHub Forbidden');
-        }
-
-        if (response.status === 401) {
-            throw new BadGatewayException('GitHub Requires authentication');
-        }
-
-        if (response.status === 304) {
-            throw new BadGatewayException('GitHub Not modified');
-        }
-
-        throw new BadGatewayException(`GitHub API error: ${response.status} ${response.statusText}`);
     }
 }

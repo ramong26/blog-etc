@@ -1,17 +1,41 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { useQuery } from '@tanstack/react-query';
+
+import { getGithubProfileOverviewQuery } from '@/entities/github/api/githubQuery';
 import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 
+import { GithubContributionGraph } from './GithubContributionGraph';
+
 export function HomePage() {
+  const { data: githubProfileOverview } = useQuery(
+    getGithubProfileOverviewQuery(),
+  );
+
   return (
     <section className="flex flex-col gap-10">
       <div className="flex gap-6">
-        <div className="h-16 w-16 rounded-2xl border border-fog">이미지</div>
+        {githubProfileOverview ? (
+          <Image
+            src={githubProfileOverview.avatarUrl}
+            alt={`${githubProfileOverview.username} 프로필 이미지`}
+            width={64}
+            height={64}
+            className="rounded-2xl"
+          />
+        ) : (
+          <div className="h-16 w-16 flex-none rounded-2xl border border-fog" />
+        )}
         <div className="flex w-full flex-col justify-between">
           <span className="text-heading-sm font-semibold text-ink-black">
-            김수연
+            김수연 {githubProfileOverview?.username ?? ''}
           </span>
           <div className="flex w-full items-center justify-between">
             <span className="text-subheading font-medium text-ash">개발자</span>
-            <div className="flex h-fit items-center gap-2">
+            <div className="flex h-fit items-center gap-1.5">
               <EmailIcon className="h-4 w-4 text-ash" />
               <div className="text-body text-ash">rlatndus21049@gmail.com</div>
             </div>
@@ -31,27 +55,29 @@ export function HomePage() {
       </span>
       {/*  last played  */}
       <div className="flex gap-4">
-        <a
+        <Link
           href="https://github.com/ramong26"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
         >
-          <GithubIcon className="h-[18px] w-[18px] text-ash" />
-        </a>
-        <a
+          <GithubIcon className="h-4.5 w-4.5 text-ash" />
+        </Link>
+        <Link
           href="https://www.linkedin.com/in/ramong26"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
-          <LinkedinIcon className="h-[18px] w-[18px] text-ash" />
-        </a>
-        <a href="mailto:rlatndus21049@gmail.com" aria-label="Email">
-          <EmailIcon className="h-[18px] w-[18px] text-ash" />
-        </a>
+          <LinkedinIcon className="h-4.5 w-4.5 text-ash" />
+        </Link>
+        <Link href="mailto:rlatndus21049@gmail.com" aria-label="Email">
+          <EmailIcon className="h-4.5 w-4.5 text-ash" />
+        </Link>
       </div>
-      <div>잔디</div>
+      <GithubContributionGraph
+        contributions={githubProfileOverview?.contributions}
+      />
     </section>
   );
 }
