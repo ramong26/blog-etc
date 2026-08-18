@@ -46,8 +46,7 @@ export function GithubContributionGraph({
           })}
         </div>
 
-        <Link
-          href={`https://github.com/ramong26`}
+        <div
           className="grid grid-flow-col grid-rows-7 gap-0.75"
           role="grid"
           aria-label={`${contributions.total}개의 GitHub 기여`}
@@ -86,7 +85,7 @@ export function GithubContributionGraph({
               </span>
             </span>
           ))}
-        </Link>
+        </div>
 
         <div className="mt-3 flex items-center justify-between text-caption-sm tracking-[0.14em] text-ash uppercase">
           <span>
