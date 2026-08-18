@@ -5,7 +5,11 @@ import { useQuery } from '@tanstack/react-query';
 import { getPostListQuery } from '@/entities/post/api/useGetPostListQuery';
 
 export default function RecentPostCard() {
-  const { data: recentPosts, isLoading } = useQuery({
+  const {
+    data: recentPosts,
+    isLoading,
+    error,
+  } = useQuery({
     ...getPostListQuery(),
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -26,6 +30,12 @@ export default function RecentPostCard() {
         {recentPosts?.length === 0 && !isLoading && (
           <div className="flex h-80 items-center justify-center rounded-xl border border-mist bg-paper text-ash">
             최근 작성된 블로그 글이 없어요
+          </div>
+        )}
+
+        {error && !isLoading && (
+          <div className="flex h-80 items-center justify-center rounded-xl border border-mist bg-paper text-ash">
+            블로그 글을 불러오는 중 오류가 발생했어요
           </div>
         )}
 

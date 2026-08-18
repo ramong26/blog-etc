@@ -26,7 +26,7 @@ export class DatabaseOptionsFactory implements TypeOrmOptionsFactory {
         return {
             type: 'postgres',
             url: databaseUrl,
-            synchronize: !isProduction, // TODO: 나중에 false로 변경
+            synchronize: true,
             ssl: isProduction ? { rejectUnauthorized: false } : undefined,
         };
     }
