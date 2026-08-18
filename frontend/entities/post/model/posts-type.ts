@@ -3,8 +3,9 @@ export interface PostListRes {
   title: string;
   description: string;
   content: string;
-  tags?: string[];
-  imageUrl?: string | null;
+  thumbnail: string;
+  category: string | null;
+  tags: string[];
   createdAt: string;
-  updatedAt: string;
+  updatedAt: string | null;
 }

@@ -59,7 +59,7 @@ export function GithubContributionGraph({
               aria-label={`${day.date}: ${day.contributionCount} contributions`}
             >
               <span
-                className="block h-full w-full border border-black/5"
+                className="block h-full w-full rounded-xs border border-black/5"
                 style={{
                   backgroundColor: getContributionColor({
                     count: day.contributionCount,
