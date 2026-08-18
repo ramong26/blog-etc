@@ -2,16 +2,16 @@
 
 import Link from 'next/link';
 
-import { useGetPostListQuery } from '@/entities/post/api/useGetPostListQuery';
+// import { useGetPostListQuery } from '@/entities/post/api/useGetPostListQuery';
 import { Card } from '@/shared/ui';
 
 // TODO: 테스트용이니 수정 필요
 export function PostCardItem() {
-  const { data: postList } = useGetPostListQuery();
+  // const { data: postList } = useGetPostListQuery();
 
   return (
     <>
-      {postList?.map((post) => (
+      {/* {postList?.map((post) => (
         <Link key={post.id} href={`/posts/${post.id}`} className="w-full">
           <Card className="max-w-9xl w-full border-2">
             <Card.Content className="relative inset-0 flex gap-6">
@@ -48,7 +48,7 @@ export function PostCardItem() {
             </Card.Content>
           </Card>
         </Link>
-      ))}
+      ))} */}
     </>
   );
 }
