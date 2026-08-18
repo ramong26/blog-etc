@@ -3,47 +3,49 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { cn } from '@repo/ui';
+import { cn } from '@/shared/lib/cn';
 
-import { HEADER_MENU, HeaderMenuItemType } from '../model/header-menu';
+import {
+  HEADER_MENU,
+  HeaderMenuItemType,
+  HeaderMenuType,
+} from '../model/header-menu';
 
 export function Header() {
-  const pathName = usePathname();
-
   return (
-    <header className="mx-auto w-full border-b-2 border-border-strong py-2">
-      <nav className="flex items-center justify-center gap-10">
-        {HEADER_MENU.map((menuItem) => (
-          <HeaderMenu
-            key={menuItem.href}
-            item={menuItem}
-            isActive={pathName === menuItem.href}
-          />
-        ))}
+    <header className="sticky top-0 z-50 mx-auto flex w-full max-w-3xl bg-white py-6 transition-all duration-200">
+      <nav className="flex w-fit max-w-full items-center justify-start gap-2 whitespace-nowrap">
+        <HeaderMenu item={HEADER_MENU} />
       </nav>
     </header>
   );
 }
 
 interface HeaderMenuProps {
-  item: HeaderMenuItemType;
-  isActive: boolean;
+  item: HeaderMenuType;
 }
-function HeaderMenu({ item, isActive }: HeaderMenuProps) {
+function HeaderMenu({ item }: HeaderMenuProps) {
+  const pathName = usePathname();
+
   return (
-    <Link
-      href={item.href}
-      className="group p-4 text-2xl font-medium transition-all duration-200 hover:bg-accent-red hover:text-text-inverse"
-    >
-      <span
-        className={cn(
-          'border-b-2 border-transparent pb-3 transition-all duration-200',
-          isActive &&
-            'border-accent-red text-accent-red group-hover:text-text-inverse',
-        )}
-      >
-        {item.label}
-      </span>
-    </Link>
+    <>
+      {item.map((menuItem: HeaderMenuItemType) => (
+        <Link
+          key={menuItem.href + menuItem.label}
+          href={menuItem.href}
+          className={cn(
+            'relative text-center text-body-sm transition-all duration-200',
+            'before:absolute before:right-2 before:bottom-0 before:left-2 before:h-px before:origin-left before:scale-x-0 before:bg-dusk before:transition-transform before:duration-200 hover:before:scale-x-100 focus-visible:before:scale-x-100 md:before:right-3 md:before:left-3',
+            'hover:text-dusk focus-visible:text-dusk focus-visible:ring-2',
+            'px-2 py-1.5 md:px-3 md:py-2',
+            pathName === menuItem.href
+              ? 'font-semibold text-twilight'
+              : 'font-medium text-ash',
+          )}
+        >
+          {menuItem.label}
+        </Link>
+      ))}
+    </>
   );
 }

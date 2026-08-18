@@ -1,5 +1,5 @@
 export const ROUTES = {
-  LANDING: '/landing',
+  HOME: '/home',
   POSTS: '/posts',
   NOTES: '/notes',
   PROJECTS: '/projects',

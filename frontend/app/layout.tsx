@@ -1,18 +1,32 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
 import './globals.css';
 
-import RootProvider from './provider/RootProvider';
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
+const pretendard = localFont({
+  src: [
+    {
+      path: '../shared/styles/fonts/Pretendard-Regular.subset.woff2',
+      weight: '400',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-Medium.subset.woff2',
+      weight: '500',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-SemiBold.subset.woff2',
+      weight: '600',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-Bold.subset.woff2',
+      weight: '700',
+    },
+    {
+      path: '../shared/styles/fonts/Pretendard-ExtraBold.subset.woff2',
+      weight: '800',
+    },
+  ],
+  variable: '--font-af-source',
 });
 
 export const metadata: Metadata = {
@@ -26,13 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <RootProvider>{children}</RootProvider>
-      </body>
+    <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

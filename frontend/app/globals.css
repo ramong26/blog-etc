@@ -1,1 +1,11 @@
-@import '@repo/tailwind-config';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@import '../shared/styles/tokens/color.css';
+@import '../shared/styles/tokens/font.css';
+
+body {
+  background: var(--color-parchment);
+  color: var(--color-charcoal);
+  font-family: var(--font-af);
+}

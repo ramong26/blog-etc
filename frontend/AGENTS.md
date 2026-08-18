@@ -69,6 +69,7 @@ frontend/
 
 ## 작업 규칙
 
+- 스타일링 작업은 `DESIGN.md`에서 확인함
 - 라우팅은 `app/`에서 확인함
 - 화면 조합은 `page/`에서 확인함
 - 페이지 공통 블록은 `widgets/` 재사용 가능함
@@ -110,13 +111,3 @@ pnpm lint
 - hover, focus, disabled, loading 상태 확인함
 - 로딩, 에러, 빈 상태 확인함
 - 시각 변경이 있으면 브라우저로 확인 가능함
-
----
-
-## 하네스 주의사항
-
-- Windows/PowerShell 환경 기준으로 명령과 경로 확인함
-- `.next/`, `node_modules/`, `.turbo/` 산출물은 직접 수정하지 않음
-- dev 서버 필요 시 포트 충돌 확인함
-- 이미 실행 중인 서버는 재사용 가능 여부 확인함
-- 자동 포맷이나 lint 수정 후 diff 확인함

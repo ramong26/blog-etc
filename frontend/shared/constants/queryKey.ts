@@ -3,4 +3,8 @@ export const queryKeys = {
     all: ['posts'] as const,
     lists: () => [...queryKeys.posts.all, 'list'] as const,
   },
+
+  github: {
+    profileOverview: () => ['github', 'profileOverview'] as const,
+  },
 };

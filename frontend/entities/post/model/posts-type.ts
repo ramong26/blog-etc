@@ -1,4 +1,4 @@
-export interface PostList {
+export interface PostListRes {
   id: number;
   title: string;
   description: string;
