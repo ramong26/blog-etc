@@ -24,7 +24,8 @@ export function HomePage() {
     <div className="flex flex-col gap-20">
       <section className="flex flex-col gap-10">
         <div className="flex gap-6">
-          {githubProfileOverview ? (
+          {githubProfileOverview?.avatarUrl !== '' &&
+          githubProfileOverview?.avatarUrl ? (
             <Image
               src={githubProfileOverview.avatarUrl}
               alt={`${githubProfileOverview.username} 프로필 이미지`}

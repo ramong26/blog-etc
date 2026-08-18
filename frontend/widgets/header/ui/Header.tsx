@@ -13,7 +13,7 @@ import {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 mx-auto flex w-3xl bg-white py-6 transition-all duration-200">
+    <header className="sticky top-0 z-50 mx-auto flex w-full max-w-3xl bg-white py-6 transition-all duration-200">
       <nav className="flex w-fit max-w-full items-center justify-start gap-2 whitespace-nowrap">
         <HeaderMenu item={HEADER_MENU} />
       </nav>
