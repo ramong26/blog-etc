@@ -4,8 +4,8 @@ import type { PostListRes } from '../model/posts-type';
 
 export const getPostList = async (): Promise<PostListRes[]> => {
   return ky
-    .post('/api/posts', {
-      json: {
+    .get('/api/post/list', {
+      searchParams: {
         page: 1,
         limit: 10,
       },

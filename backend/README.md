@@ -41,7 +41,6 @@ pnpm test:e2e
 
 ## 운영 전 필수 사항
 
-- TypeORM `synchronize` 비활성화와 migration 도입
 - 환경변수 검증
 - 운영 CORS 제한
 - 좋아요와 댓글 요청 제한
