@@ -1,3 +1,5 @@
+import { SubTitle } from '@/shared/ui/SubTitle';
+
 const recentNotes = [
   {
     title: '좋은 이름은 설명을 줄인다',
@@ -28,9 +30,8 @@ const recentNotes = [
 export default function RecentNoteCard() {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="notes-title">
-      <h2 id="notes-title" className="text-body font-semibold text-ash">
-        # Recent Notes
-      </h2>
+      <SubTitle id="notes-title" text="# Recent Notes" />
+
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {recentNotes.map((note) => (
           <article

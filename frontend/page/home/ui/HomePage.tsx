@@ -53,7 +53,7 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <span className="text-body-sm leading-loose font-light text-ash">
+        <span className="text-body leading-relaxed font-light text-ash">
           안녕하세요. 현재 프론트엔드 개발자로 활동하고 있는 김수연이라고합니다.
           <br /> 현재는
           <span className="font-medium text-ink-black">
