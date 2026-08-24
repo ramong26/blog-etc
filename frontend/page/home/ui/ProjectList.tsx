@@ -1,3 +1,5 @@
+import { SubTitle } from '@/shared/ui/SubTitle';
+
 const projects = [
   {
     title: 'Blog Etc.',
@@ -34,9 +36,8 @@ const projects = [
 export default function ProjectList() {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="projects-title">
-      <h2 id="projects-title" className="text-body font-semibold text-ash">
-        # Projects
-      </h2>
+      <SubTitle id="projects-title" text="# Projects" />
+
       <div className="divide-y divide-mist border-y border-mist">
         {projects.map((project) => (
           <article

@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import type { GithubProfileOverviewRes } from '@/entities/github/model/github-type';
 import { cn } from '@/shared/lib/cn';
 

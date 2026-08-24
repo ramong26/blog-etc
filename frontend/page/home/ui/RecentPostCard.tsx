@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 
 import { getPostListQuery } from '@/entities/post/api/useGetPostListQuery';
+import { SubTitle } from '@/shared/ui/SubTitle';
 
 export default function RecentPostCard() {
   const {
@@ -21,9 +22,7 @@ export default function RecentPostCard() {
       aria-labelledby="posts-title"
       aria-busy={isLoading}
     >
-      <h2 id="posts-title" className="text-body font-semibold text-ash">
-        # Recent Posts
-      </h2>
+      <SubTitle id="posts-title" text="# Recent Posts" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {isLoading && <RecentPostCardSkeleton />}
 
@@ -34,7 +33,7 @@ export default function RecentPostCard() {
         )}
 
         {error && !isLoading && (
-          <div className="flex h-80 items-center justify-center rounded-xl border border-mist bg-paper text-ash">
+          <div className="flex h-80 items-center justify-center rounded-xl border border-mist bg-paper p-4 text-ash">
             블로그 글을 불러오는 중 오류가 발생했어요
           </div>
         )}
@@ -50,6 +49,7 @@ export default function RecentPostCard() {
                 alt={`${post.title} 대표 이미지`}
                 role="img"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 aria-label={`${post.title} 대표 이미지`}
                 className=""
                 style={{ backgroundImage: `url(${post.thumbnail})` }}
