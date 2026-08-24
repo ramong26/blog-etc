@@ -10,7 +10,7 @@ import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 
 import { GithubContributionGraph } from './GithubContributionGraph';
 import ProjectList from './ProjectList';
-import RecentNoteCard from './RecentNoteCard';
+import RecentMemoCard from './RecentMemoCard';
 import RecentPostCard from './RecentPostCard';
 
 export function HomePage() {
@@ -93,7 +93,7 @@ export function HomePage() {
       </section>
 
       <RecentPostCard />
-      <RecentNoteCard />
+      <RecentMemoCard />
       <ProjectList />
     </div>
   );

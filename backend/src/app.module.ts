@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DatabaseOptionsFactory } from './database/database-options.factory';
 import { GithubModule } from './github/github.module';
+import { MemoModule } from './memo/memo.module';
 import { PostModule } from './post/post.module';
 @Module({
     imports: [
@@ -14,6 +15,7 @@ import { PostModule } from './post/post.module';
             useClass: DatabaseOptionsFactory,
         }),
         GithubModule,
+        MemoModule,
         PostModule,
     ],
 })
