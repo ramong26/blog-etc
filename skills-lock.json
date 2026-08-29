@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "skills": {
+    "accessibility-review": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "accessibility-review/SKILL.md",
+      "computedHash": "3d96308c21e0dc84248afff840fbe29c22442df163eab75d32ac184f0bc26672"
+    },
+    "ai-agents-sdk": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "ai-agents-sdk/SKILL.md",
+      "computedHash": "3f290ada85098b92780e3141a022d480717e874204e8b93c559f8497dd6cde0b"
+    },
+    "frontend-fundamental-review": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "frontend-fundamental-review/SKILL.md",
+      "computedHash": "4e244e6d5b842efd7efb019285b289fff4009f5f8deaddee85d6ea6daed38696"
+    },
+    "frontend-react-performance": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "frontend-react-performance/SKILL.md",
+      "computedHash": "d11d170db086213ecffe79e0edf405cbe8c30aeecf5c91bd91acad0af26f677f"
+    },
+    "frontend-ui-testing": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "frontend-ui-testing/SKILL.md",
+      "computedHash": "06add549ef7f06df5ae5ffb15860e3be373f561937ab5ed8fde03d7aae75c9ed"
+    },
+    "git-workflow": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "git-workflow/SKILL.md",
+      "computedHash": "53882e004cf46f483c8111581b1b52675903b4afc9ae3e0885947d161db3f72c"
+    },
+    "nestjs-implementation": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "nestjs-implementation/SKILL.md",
+      "computedHash": "1a4b3302efb8d4990b91269f53d9e38559415f81637c09a7a52320dbc9dee007"
+    },
+    "nextjs-implementation": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "nextjs-implementation/SKILL.md",
+      "computedHash": "26ced0bd907d5a2bcb2ae1d0e8d7fae521e3935c2fd40b3a1cbcf0ff57c0c34d"
+    },
+    "react-implementation": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "react-implementation/SKILL.md",
+      "computedHash": "a5af41aa41e9d2f24d9743e2a11b5f0b8d7d305030edfd62e3d835c805395ddb"
+    },
+    "refactor": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "refactor/SKILL.md",
+      "computedHash": "48d5eda6a55571c725da1f6f23b715ad98b9bfd93f4bcf0db5423dda0f70801b"
+    },
+    "skill-router": {
+      "source": "ramong26/agents-skill",
+      "sourceType": "github",
+      "skillPath": "skill-router/SKILL.md",
+      "computedHash": "49c2ccdcb562057b157bfdf1c6bd7bc722430efe0b9604ab1b8c8582b11daddf"
+    }
+  }
+}
