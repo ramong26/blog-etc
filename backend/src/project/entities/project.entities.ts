@@ -28,13 +28,13 @@ export class Projects {
     @MaxLength(255)
     people!: string;
 
-    @Column('simple-array', { array: true, nullable: true })
+    @Column('text', { array: true, nullable: true })
     tag!: string[];
 
     @Column('timestamp')
     startedAt!: Date;
 
-    @Column('timestamp')
+    @Column('timestamp', { nullable: true })
     endedAt!: Date;
 
     @Column('timestamp')
