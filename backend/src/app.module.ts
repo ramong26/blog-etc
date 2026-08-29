@@ -5,6 +5,7 @@ import { DatabaseOptionsFactory } from './database/database-options.factory';
 import { GithubModule } from './github/github.module';
 import { MemoModule } from './memo/memo.module';
 import { PostModule } from './post/post.module';
+import { ProjectModule } from './project/project.module';
 @Module({
     imports: [
         ConfigModule.forRoot({
@@ -17,6 +18,7 @@ import { PostModule } from './post/post.module';
         GithubModule,
         MemoModule,
         PostModule,
+        ProjectModule,
     ],
 })
 export class AppModule {}
