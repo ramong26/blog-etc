@@ -9,6 +9,11 @@ export const queryKeys = {
     lists: () => [...queryKeys.memos.all, 'list'] as const,
   },
 
+  projects: {
+    all: ['projects'] as const,
+    lists: () => [...queryKeys.projects.all, 'list'] as const,
+  },
+
   github: {
     profileOverview: () => ['github', 'profileOverview'] as const,
   },
