@@ -10,8 +10,8 @@ import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 
 import { GithubContributionGraph } from './GithubContributionGraph';
 import ProjectList from './ProjectList';
-import RecentMemoCard from './RecentMemoCard';
-import RecentPostCard from './RecentPostCard';
+import RecentMemoCardList from './RecentMemoCardList';
+import RecentPostCardList from './RecentPostCardList';
 
 export function HomePage() {
   // TODO: 왜 fetch이 되는거지... fetch 될 때 동안 그 전 데이터 유지하고 싶은데
@@ -54,9 +54,12 @@ export function HomePage() {
           </div>
         </div>
         <span className="text-body leading-relaxed font-light text-ash">
+          언젠가 짱이 될거야
+        </span>
+        {/*  <span className="text-body leading-relaxed font-light text-ash">
           안녕하세요. 현재 프론트엔드 개발자로 활동하고 있는 김수연이라고합니다.
           <br /> 현재는
-          <span className="font-medium text-ink-black">
+         <span className="font-medium text-ink-black">
             {' '}
             Next.js, React, TypeScript
           </span>
@@ -64,7 +67,7 @@ export function HomePage() {
           Python을 공부할 계획입니다. 추후 React Native, Rust 등을 공부해서
           필요한 기능에 따라 맞는 언어를 선택하여 개발할 수 있는 개발자가 되고
           싶습니다.
-        </span>
+        </span>*/}
         {/*  last played  */}
         <div className="flex gap-4">
           <Link
@@ -92,8 +95,8 @@ export function HomePage() {
         />
       </section>
 
-      <RecentPostCard />
-      <RecentMemoCard />
+      <RecentPostCardList />
+      <RecentMemoCardList />
       <ProjectList />
     </div>
   );

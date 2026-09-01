@@ -1,3 +1,4 @@
+import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
 import { Main } from '@/widgets/main';
 
@@ -10,7 +11,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
   return (
     <QueryProvider>
       <Header />
-      <Main> {children}</Main>
+      <Main>{children}</Main>
+      <Footer />
     </QueryProvider>
   );
 }

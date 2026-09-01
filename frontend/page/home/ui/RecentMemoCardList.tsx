@@ -7,7 +7,7 @@ import { SubTitle } from '@/shared/ui/SubTitle';
 
 import { noteCardStyles } from '../model/noteCardStyles';
 
-export default function RecentMemoCard() {
+export default function RecentMemoCardList() {
   const {
     data: recentNotes,
     isLoading,
@@ -24,10 +24,10 @@ export default function RecentMemoCard() {
       aria-labelledby="notes-title"
       aria-busy={isLoading}
     >
-      <SubTitle id="notes-title" text="# Recent Notes" />
+      <SubTitle id="notes-title" text="# Recent Memos" />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {isLoading && <RecentMemoCardSkeleton />}
+        {isLoading && <RecentMemoCardListSkeleton />}
 
         {recentNotes?.length === 0 && !isLoading && (
           <div className="flex min-h-44 items-center justify-center rounded-sm border border-mist bg-paper text-ash sm:col-span-2 lg:col-span-4">
@@ -45,7 +45,7 @@ export default function RecentMemoCard() {
           <article
             key={note.id}
             className={cn(
-              `relative flex min-h-44 flex-col justify-between rounded-sm border border-mist px-5 pt-7 pb-5 shadow-[0_8px_18px_rgba(23,23,23,0.06)] transition-transform duration-200`,
+              `relative flex min-h-44 cursor-pointer flex-col justify-between rounded-sm border border-mist px-5 pt-7 pb-5 shadow-[0_8px_18px_rgba(23,23,23,0.06)] transition-transform duration-200`,
               `hover:-translate-y-1 hover:rotate-0`,
               noteCardStyles[index % noteCardStyles.length],
             )}
@@ -72,7 +72,7 @@ export default function RecentMemoCard() {
   );
 }
 
-function RecentMemoCardSkeleton() {
+function RecentMemoCardListSkeleton() {
   return Array.from({ length: 4 }, (_, index) => (
     <div
       key={index}
