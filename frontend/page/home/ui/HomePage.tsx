@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 
 import { PostCardList } from '@/widgets/post-list';
-import { getGithubProfileOverviewQuery } from '@/entities/github/api/githubQuery';
+import { getGithubProfileOverviewQuery } from '@/entities/github';
 import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 
 import { GithubContributionGraph } from './GithubContributionGraph';

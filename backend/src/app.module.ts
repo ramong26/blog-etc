@@ -6,6 +6,7 @@ import { GithubModule } from './github/github.module';
 import { MemoModule } from './memo/memo.module';
 import { PostModule } from './post/post.module';
 import { ProjectModule } from './project/project.module';
+import { HealthModule } from './health/health.module';
 @Module({
     imports: [
         ConfigModule.forRoot({
@@ -15,6 +16,7 @@ import { ProjectModule } from './project/project.module';
             imports: [ConfigModule],
             useClass: DatabaseOptionsFactory,
         }),
+        HealthModule,
         GithubModule,
         MemoModule,
         PostModule,
