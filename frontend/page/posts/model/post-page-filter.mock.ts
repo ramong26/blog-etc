@@ -4,16 +4,16 @@ export const POST_PAGE_FILTER_MOCK = [
     name: 'All',
   },
   {
-    id: '2',
-    name: 'TECH',
-  },
-  {
     id: '5',
-    name: 'FRONTEND',
+    name: 'Frontend',
   },
   {
     id: '6',
-    name: 'BACKEND',
+    name: 'Backend',
+  },
+  {
+    id: '2',
+    name: 'Tech',
   },
   {
     id: '3',
@@ -21,6 +21,8 @@ export const POST_PAGE_FILTER_MOCK = [
   },
   {
     id: '4',
-    name: 'DESIGN',
+    name: 'Design',
   },
 ];
+
+export type PostPageFilter = (typeof POST_PAGE_FILTER_MOCK)[number];

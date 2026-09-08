@@ -1,1 +1,5 @@
-export { PostCardItem } from './ui/PostCardItem';
+export {
+  PostCardList,
+  PostCardItem,
+  PostCardItemSkeleton,
+} from './ui/PostCard';

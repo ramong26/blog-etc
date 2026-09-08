@@ -14,92 +14,96 @@ export function PostsDetailPage({ id }: PostsDetailPageProps) {
   const post = POST_DETAIL_PAGE_MOCK;
 
   return (
-    <article className="mx-auto w-full max-w-280 px-6 pb-20 sm:px-10">
-      <header className="border-b-[3px] border-twilight pb-10">
-        <div className="mb-8 flex items-center justify-between border-b border-mist py-4 font-mono text-caption text-ash">
+    <article className="mx-auto w-full px-0 pb-20">
+      <header className="rounded-xl border border-mist bg-paper p-5 shadow-[0_1px_1px_rgba(0,0,0,0.08),0_4px_5px_rgba(0,0,0,0.05)] sm:p-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-mist pb-5 text-caption text-ash">
           <Link
             href="/posts"
-            className="text-graphite underline-offset-4 transition-colors hover:text-signal-blue hover:underline"
+            className="inline-flex items-center gap-2 rounded-md border border-mist px-3 py-2 font-medium text-graphite transition-colors hover:border-signal-blue hover:text-signal-blue focus-visible:ring-2 focus-visible:ring-signal-blue/30 focus-visible:outline-none"
           >
-            &larr; ALL POSTS
+            <span aria-hidden="true">←</span>
+            모든 글
           </Link>
-          <span>NO. {id.padStart(3, '0')}</span>
+          <span className="rounded-full bg-linen px-3 py-1.5">No. {id.padStart(3, '0')}</span>
         </div>
 
-        <h1 className="font-ppmondwest text-display font-normal text-graphite">
+        <div className="flex flex-wrap gap-2" aria-label="게시글 태그">
+          {post.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-mist bg-linen px-2.5 py-1 text-caption font-medium text-ash"
+            >
+              #{tag}
+            </span>
+          ))}
+        </div>
+
+        <h1 className="mt-5 font-ppmondwest text-heading font-normal leading-[1.1] tracking-[-0.02em] text-graphite sm:text-display">
           {post.title}
         </h1>
 
-        <div className="mt-8 flex flex-col gap-6 border-l-4 border-signal-blue pl-5 sm:flex-row sm:items-end sm:justify-between">
-          <ul aria-label="게시글 태그" className="flex flex-wrap gap-2">
-            {/* {post.tags.map((tag) => (
-              <li key={tag}>
-                <Badge className="rounded-none border-2 border-border-strong bg-transparent px-4 py-3 font-mono text-lg text-text-primary">
-                  {tag}
-                </Badge>
-              </li>
-            ))} */}
-          </ul>
-
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-caption">
-            <dt className="text-ash">PUBLISHED</dt>
-            <dd className="text-right text-graphite">
+        <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-mist pt-5 text-caption">
+          <div className="flex items-center gap-2">
+            <dt className="text-ash">작성일</dt>
+            <dd className="text-graphite">
               {formatDateWithDots(post.createdAt)}
             </dd>
-            <dt className="text-ash">UPDATED</dt>
-            <dd className="text-right text-graphite">
+          </div>
+          <div className="flex items-center gap-2">
+            <dt className="text-ash">수정일</dt>
+            <dd className="text-graphite">
               {formatDateWithDots(post.updatedAt)}
             </dd>
-          </dl>
-        </div>
+          </div>
+        </dl>
       </header>
 
-      <figure className="my-10">
+      <figure className="my-8 overflow-hidden rounded-xl border border-mist bg-paper shadow-[0_1px_1px_rgba(0,0,0,0.08),0_4px_5px_rgba(0,0,0,0.05)] sm:my-10">
         {/* 목데이터의 외부 이미지 URL을 그대로 확인하기 위한 프리뷰입니다. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={post.thumbnailImageUrl}
-          alt=""
-          className="aspect-video w-full"
+          alt={`${post.title} 대표 이미지`}
+          className="aspect-video w-full bg-linen object-cover"
         />
-        <figcaption className="mt-2 flex items-center justify-between font-mono text-caption text-ash">
-          <span>FEATURED IMAGE</span>
-          <span>POST / {post.id}</span>
+        <figcaption className="flex items-center justify-between px-4 py-3 text-caption text-ash">
+          <span>대표 이미지</span>
+          <span>Post / {post.id}</span>
         </figcaption>
       </figure>
 
-      <div className="mx-auto max-w-210">
-        <div className="font-af text-subheading text-charcoal">
+      <div className="mx-auto max-w-210 rounded-xl border border-mist bg-paper px-5 py-8 shadow-[0_1px_1px_rgba(0,0,0,0.08),0_4px_5px_rgba(0,0,0,0.05)] sm:px-10 sm:py-12">
+        <div className="font-af text-body leading-8 text-charcoal">
           <ReactMarkdown
             components={{
               h1: ({ children }) => (
-                <h1 className="mt-16 mb-7 font-ppmondwest text-heading-lg font-normal text-graphite first:mt-0">
+                <h1 className="mt-14 mb-5 font-ppmondwest text-heading font-normal leading-[1.1] tracking-[-0.02em] text-graphite first:mt-0">
                   {children}
                 </h1>
               ),
               h2: ({ children }) => (
-                <h2 className="mt-14 mb-6 border-b-2 border-twilight pb-3 font-ppmondwest text-heading font-normal text-graphite">
+                <h2 className="mt-12 mb-5 border-b border-mist pb-3 font-ppmondwest text-heading-sm font-normal leading-[1.2] tracking-[-0.02em] text-graphite">
                   {children}
                 </h2>
               ),
               h3: ({ children }) => (
-                <h3 className="mt-10 mb-4 font-ppmondwest text-heading-sm font-normal text-graphite">
+                <h3 className="mt-9 mb-4 font-ppmondwest text-heading-sm font-normal leading-[1.2] text-graphite">
                   {children}
                 </h3>
               ),
-              p: ({ children }) => <p>{children}</p>,
+              p: ({ children }) => <p className="my-5 first:mt-0">{children}</p>,
               ul: ({ children }) => (
-                <ul className="list-square my-3 space-y-2 pl-7 marker:text-signal-blue">
+                <ul className="my-5 list-disc space-y-2 pl-6 marker:text-signal-blue">
                   {children}
                 </ul>
               ),
               ol: ({ children }) => (
-                <ol className="my-6 list-decimal space-y-2 pl-7 marker:font-mono marker:font-bold marker:text-signal-blue">
+                <ol className="my-5 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-signal-blue">
                   {children}
                 </ol>
               ),
               blockquote: ({ children }) => (
-                <blockquote className="my-8 border-l-4 border-signal-blue bg-linen px-6 py-1 text-ash italic">
+                <blockquote className="my-8 rounded-r-lg border-l-4 border-signal-blue bg-linen px-5 py-3 text-ash italic">
                   {children}
                 </blockquote>
               ),
@@ -111,29 +115,29 @@ export function PostsDetailPage({ id }: PostsDetailPageProps) {
                     href={href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noreferrer noopener' : undefined}
-                    className="font-medium break-words text-signal-blue underline decoration-2 underline-offset-4"
+                    className="break-words font-medium text-signal-blue underline decoration-signal-blue/50 underline-offset-4 transition-colors hover:text-cerulean"
                   >
                     {children}
                   </a>
                 );
               },
               img: ({ src, alt }) => (
-                <span className="my-10 block">
+                <span className="my-9 block">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={src}
                     alt={alt ?? ''}
-                    className="h-auto w-full border-2 border-twilight object-cover"
+                    className="h-auto w-full rounded-lg border border-mist bg-linen object-cover"
                   />
                   {alt ? (
-                    <span className="mt-2 block font-mono text-caption text-ash">
+                    <span className="mt-2 block text-caption text-ash">
                       {alt}
                     </span>
                   ) : null}
                 </span>
               ),
               pre: ({ children }) => (
-                <pre className="my-4 overflow-x-auto border-2 border-twilight bg-linen p-5 font-mono text-caption">
+                <pre className="my-6 overflow-x-auto rounded-lg border border-mist bg-linen p-5 font-mono text-caption leading-6 text-charcoal">
                   {children}
                 </pre>
               ),
@@ -141,7 +145,7 @@ export function PostsDetailPage({ id }: PostsDetailPageProps) {
                 className ? (
                   <code className={className}>{children}</code>
                 ) : (
-                  <code className="rounded-sm bg-linen px-1.5 py-0.5 font-mono text-[0.85em] text-signal-blue">
+                  <code className="rounded bg-linen px-1.5 py-0.5 font-mono text-[0.85em] text-cerulean">
                     {children}
                   </code>
                 ),
@@ -149,11 +153,11 @@ export function PostsDetailPage({ id }: PostsDetailPageProps) {
                 <div
                   role="separator"
                   aria-orientation="horizontal"
-                  className="my-8 h-1 w-20 bg-signal-blue"
+                  className="my-10 h-px w-full bg-mist"
                 />
               ),
               strong: ({ children }) => (
-                <strong className="font-medium text-graphite">
+                <strong className="font-semibold text-graphite">
                   {children}
                 </strong>
               ),
@@ -162,17 +166,17 @@ export function PostsDetailPage({ id }: PostsDetailPageProps) {
             {post.content}
           </ReactMarkdown>
         </div>
-
-        <footer className="mt-16 flex items-center justify-between border-y-[3px] border-twilight py-5 font-mono text-caption">
-          <span className="text-ash">END OF POST</span>
-          <Link
-            href="/posts"
-            className="font-medium text-graphite underline-offset-4 transition-colors hover:text-signal-blue hover:underline"
-          >
-            BACK TO INDEX &rarr;
-          </Link>
-        </footer>
       </div>
+
+      <footer className="mx-auto mt-8 flex max-w-210 items-center justify-between border-t border-mist px-1 py-5 text-caption text-ash">
+        <span>글의 끝</span>
+        <Link
+          href="/posts"
+          className="font-medium text-graphite underline-offset-4 transition-colors hover:text-signal-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-blue/30"
+        >
+          목록으로 돌아가기 <span aria-hidden="true">→</span>
+        </Link>
+      </footer>
     </article>
   );
 }
