@@ -1,2 +1,2 @@
 export { getPostList } from './api/posts-api';
-export { getPostListQuery } from './api/useGetPostListQuery';
+export { getPostListQuery } from './api/postListQuery';
