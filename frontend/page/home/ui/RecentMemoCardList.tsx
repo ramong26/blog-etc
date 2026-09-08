@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { getMemoListQuery } from '@/entities/memo/api/memoQuery';
+import { getMemoListQuery } from '@/entities/memo';
 import { cn } from '@/shared/lib/cn';
 import { formatDateWithDots } from '@/shared/lib/formatDateWithDots';
 import { SubTitle } from '@/shared/ui/SubTitle';

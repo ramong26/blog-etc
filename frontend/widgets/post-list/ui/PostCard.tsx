@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { PostPageFilter } from '@/page/posts/model/post-page-filter.mock';
 import { useQuery } from '@tanstack/react-query';
 
-import { getPostListQuery } from '@/entities/post/api/useGetPostListQuery';
+import { getPostListQuery } from '@/entities/post';
 import { PostListRes } from '@/entities/post/model/posts-type';
 import { cn } from '@/shared/lib/cn';
 

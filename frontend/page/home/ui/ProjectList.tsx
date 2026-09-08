@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { getProjectListQuery } from '@/entities/project/api/projectQuery';
+import { getProjectListQuery } from '@/entities/project';
 import { SubTitle } from '@/shared/ui/SubTitle';
 
 const projectMonthFormatter = new Intl.DateTimeFormat('ko-KR', {
