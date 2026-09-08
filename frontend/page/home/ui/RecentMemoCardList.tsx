@@ -45,7 +45,7 @@ export default function RecentMemoCardList() {
           <article
             key={note.id}
             className={cn(
-              `relative flex min-h-44 cursor-pointer flex-col justify-between rounded-sm border border-mist px-5 pt-7 pb-5 shadow-[0_8px_18px_rgba(23,23,23,0.06)] transition-transform duration-200`,
+              `relative flex min-h-44 cursor-pointer flex-col justify-between rounded-sm border border-mist px-5 pt-7 pb-5 shadow-[0_8px_18px_rgba(23,23,23,0.03)] transition-transform duration-200`,
               `hover:-translate-y-1 hover:rotate-0`,
               noteCardStyles[index % noteCardStyles.length],
             )}

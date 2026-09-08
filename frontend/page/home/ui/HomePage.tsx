@@ -5,13 +5,13 @@ import Link from 'next/link';
 
 import { useQuery } from '@tanstack/react-query';
 
+import { PostCardList } from '@/widgets/post-list';
 import { getGithubProfileOverviewQuery } from '@/entities/github/api/githubQuery';
 import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 
 import { GithubContributionGraph } from './GithubContributionGraph';
 import ProjectList from './ProjectList';
 import RecentMemoCardList from './RecentMemoCardList';
-import RecentPostCardList from './RecentPostCardList';
 
 export function HomePage() {
   // TODO: 왜 fetch이 되는거지... fetch 될 때 동안 그 전 데이터 유지하고 싶은데
@@ -95,7 +95,7 @@ export function HomePage() {
         />
       </section>
 
-      <RecentPostCardList />
+      <PostCardList />
       <RecentMemoCardList />
       <ProjectList />
     </div>
