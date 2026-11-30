@@ -74,6 +74,7 @@ frontend/
 - 화면 조합은 `page/`에서 확인함
 - 페이지 공통 블록은 `widgets/` 재사용 가능함
 - 공통 UI, 유틸, 상수는 `shared/` 재사용 가능함
+- 컴포넌트 props와 페이지 params는 이름이 있는 별도 interface로 선언함
 - 서버 컴포넌트를 기본으로 판단함
 - 브라우저 API, 상태, 이벤트 핸들러 필요 시에만 `"use client"` 사용함
 - API 호출은 `ky` 기반 클라이언트와 TanStack Query 흐름 우선 확인함

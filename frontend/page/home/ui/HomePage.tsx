@@ -1,28 +1,26 @@
 import Link from 'next/link';
 
 import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
-import type { ContentEntry, ContentKind } from '@/shared/lib/content';
+import type { ContentKind } from '@/shared/model/content';
 import { ContentList } from '@/shared/ui/ContentList';
 
 import { GithubProfile } from './GithubProfile';
 
-export function HomePage({
-  posts,
-  notes,
-  projects,
-}: {
-  posts: ContentEntry[];
-  notes: ContentEntry[];
-  projects: ContentEntry[];
-}) {
-  const sections: {
-    kind: ContentKind;
-    title: string;
-    entries: ContentEntry[];
-  }[] = [
-    { kind: 'posts', title: 'Recent Posts', entries: posts },
-    { kind: 'notes', title: 'Recent Memos', entries: notes },
-    { kind: 'projects', title: 'Projects', entries: projects },
+interface HomePageProps {
+  contentErrors: Record<ContentKind, boolean>;
+}
+
+interface HomeContentSection {
+  kind: ContentKind;
+  title: string;
+  limit: number;
+}
+
+export function HomePage({ contentErrors }: HomePageProps) {
+  const contentSections: HomeContentSection[] = [
+    { kind: 'posts', title: 'Recent Posts', limit: 3 },
+    { kind: 'notes', title: 'Recent Memos', limit: 4 },
+    { kind: 'projects', title: 'Projects', limit: 3 },
   ];
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
@@ -57,7 +55,7 @@ export function HomePage({
           </Link>
         </div>
       </section>
-      {sections.map(({ kind, title, entries }) => (
+      {contentSections.map(({ kind, title, limit }) => (
         <section key={kind} className="flex flex-col gap-5">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-subheading font-semibold text-graphite">
@@ -70,7 +68,13 @@ export function HomePage({
               View all →
             </Link>
           </div>
-          <ContentList kind={kind} entries={entries} />
+          {contentErrors[kind] ? (
+            <p role="alert" className="border-y border-mist py-8 text-ash">
+              콘텐츠를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
+            </p>
+          ) : (
+            <ContentList kind={kind} limit={limit} />
+          )}
         </section>
       ))}
     </div>

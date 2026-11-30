@@ -1,6 +1,12 @@
 import { ContentDetail } from '@/shared/ui/ContentPage';
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+interface ProjectsDetailPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export default async function ProjectsDetailPage({
+  params,
+}: ProjectsDetailPageProps) {
   const { slug } = await params;
   return <ContentDetail kind="projects" slug={slug} />;
 }

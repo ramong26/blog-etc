@@ -1,23 +1,50 @@
+'use client';
+
 import Link from 'next/link';
 
-import type { ContentEntry, ContentKind } from '@/shared/lib/content';
+import { skipToken, useQuery } from '@tanstack/react-query';
 
-export function ContentList({
-  kind,
-  entries,
-}: {
+import {
+  contentQueryKeys,
+  type ContentKind,
+  type ContentSummary,
+} from '@/shared/model/content';
+
+interface ContentListProps {
   kind: ContentKind;
-  entries: ContentEntry[];
-}) {
-  if (!entries.length)
+  limit?: number;
+  selectedTag?: string;
+}
+
+export function ContentList({ kind, limit, selectedTag }: ContentListProps) {
+  const { data: contentEntries = [] } = useQuery<
+    ContentSummary[],
+    Error,
+    ContentSummary[]
+  >({
+    queryKey: contentQueryKeys.list(kind),
+    queryFn: skipToken,
+    staleTime: Infinity,
+    select: (entries) => {
+      const matchingEntries = selectedTag
+        ? entries.filter((entry) => entry.tags.includes(selectedTag))
+        : entries;
+      return limit === undefined
+        ? matchingEntries
+        : matchingEntries.slice(0, limit);
+    },
+  });
+  if (!contentEntries.length)
     return (
       <p className="border-y border-mist py-8 text-body text-ash">
-        아직 등록된 글이 없습니다.
+        {selectedTag
+          ? '선택한 태그에 해당하는 글이 없습니다.'
+          : '아직 등록된 글이 없습니다.'}
       </p>
     );
   return (
     <div className="divide-y divide-mist border-y border-mist">
-      {entries.map((entry) => (
+      {contentEntries.map((entry) => (
         <article key={entry.slug}>
           <Link
             href={`/${kind}/${entry.slug}`}

@@ -2,38 +2,47 @@
 
 import { useState } from 'react';
 
-import type { ContentEntry } from '@/shared/lib/content';
+import { skipToken, useQuery } from '@tanstack/react-query';
+
+import { contentQueryKeys, type ContentSummary } from '@/shared/model/content';
 
 import { ContentList } from './ContentList';
 
-export function ContentFilters({ entries }: { entries: ContentEntry[] }) {
-  const [selected, setSelected] = useState('');
-  const tags = Array.from(
-    new Set(entries.flatMap((entry) => entry.tags)),
-  ).sort();
-  const filtered = selected
-    ? entries.filter((entry) => entry.tags.includes(selected))
-    : entries;
+export function ContentFilters() {
+  const [selectedTag, setSelectedTag] = useState('');
+  const { data: availableTags = [] } = useQuery<
+    ContentSummary[],
+    Error,
+    string[]
+  >({
+    queryKey: contentQueryKeys.list('posts'),
+    queryFn: skipToken,
+    staleTime: Infinity,
+    select: (entries) =>
+      Array.from(new Set(entries.flatMap((entry) => entry.tags))).sort(),
+  });
   return (
     <div className="flex flex-col gap-6">
-      {tags.length > 0 && (
+      {availableTags.length > 0 && (
         <div aria-label="게시글 태그 필터" className="flex flex-wrap gap-4">
           <button
             type="button"
-            aria-pressed={!selected}
-            onClick={() => setSelected('')}
-            className={!selected ? 'font-semibold text-graphite' : 'text-ash'}
+            aria-pressed={!selectedTag}
+            onClick={() => setSelectedTag('')}
+            className={
+              !selectedTag ? 'font-semibold text-graphite' : 'text-ash'
+            }
           >
             All
           </button>
-          {tags.map((tag) => (
+          {availableTags.map((tag) => (
             <button
               type="button"
               key={tag}
-              aria-pressed={selected === tag}
-              onClick={() => setSelected(tag)}
+              aria-pressed={selectedTag === tag}
+              onClick={() => setSelectedTag(tag)}
               className={
-                selected === tag ? 'font-semibold text-graphite' : 'text-ash'
+                selectedTag === tag ? 'font-semibold text-graphite' : 'text-ash'
               }
             >
               {tag}
@@ -41,7 +50,7 @@ export function ContentFilters({ entries }: { entries: ContentEntry[] }) {
           ))}
         </div>
       )}
-      <ContentList kind="posts" entries={filtered} />
+      <ContentList kind="posts" selectedTag={selectedTag} />
     </div>
   );
 }

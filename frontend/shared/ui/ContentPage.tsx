@@ -2,66 +2,82 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { evaluate } from '@mdx-js/mdx';
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from '@tanstack/react-query';
 import * as runtime from 'react/jsx-runtime';
 
-import { getContent, type ContentKind } from '@/shared/lib/content';
+import { getContent, getContentSummaries } from '@/shared/lib/content';
+import { contentQueryKeys, type ContentKind } from '@/shared/model/content';
 
 import { ContentFilters } from './ContentFilters';
 import { ContentList } from './ContentList';
 
-const labels: Record<ContentKind, string> = {
+const contentLabels: Record<ContentKind, string> = {
   posts: 'Posts',
   notes: 'Notes',
   projects: 'Projects',
 };
-export async function ContentIndex({ kind }: { kind: ContentKind }) {
-  const entries = await getContent(kind);
+interface ContentIndexProps {
+  kind: ContentKind;
+}
+interface ContentDetailProps {
+  kind: ContentKind;
+  slug: string;
+}
+
+export async function ContentIndex({ kind }: ContentIndexProps) {
+  const queryClient = new QueryClient();
+  const [contentResult] = await Promise.allSettled([getContentSummaries(kind)]);
+  if (contentResult.status === 'fulfilled')
+    queryClient.setQueryData(contentQueryKeys.list(kind), contentResult.value);
   return (
     <section className="flex flex-col gap-8">
       <h1 className="text-heading-sm font-semibold text-ink-black">
-        # All {labels[kind]}
+        # All {contentLabels[kind]}
       </h1>
-      {kind === 'posts' ? (
-        <ContentFilters entries={entries} />
+      {contentResult.status === 'rejected' ? (
+        <p role="alert" className="border-y border-mist py-8 text-ash">
+          콘텐츠를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
+        </p>
       ) : (
-        <ContentList kind={kind} entries={entries} />
+        <HydrationBoundary state={dehydrate(queryClient)}>
+          {kind === 'posts' ? <ContentFilters /> : <ContentList kind={kind} />}
+        </HydrationBoundary>
       )}
     </section>
   );
 }
-export async function ContentDetail({
-  kind,
-  slug,
-}: {
-  kind: ContentKind;
-  slug: string;
-}) {
-  const entry = (await getContent(kind)).find((item) => item.slug === slug);
-  if (!entry) notFound();
-  const { default: Body } = await evaluate(entry.body, runtime);
+export async function ContentDetail({ kind, slug }: ContentDetailProps) {
+  const contentEntries = await getContent(kind);
+  const contentEntry = contentEntries.find((entry) => entry.slug === slug);
+  if (!contentEntry) notFound();
+  const { default: ContentBody } = await evaluate(contentEntry.body, runtime);
   return (
     <article className="content-detail flex flex-col gap-8">
       <Link
         href={`/${kind}`}
         className="w-fit text-body text-ash hover:text-signal-blue"
       >
-        ← All {labels[kind]}
+        ← All {contentLabels[kind]}
       </Link>
       <header className="space-y-3 border-b border-mist pb-8">
         <h1 className="text-heading-sm font-semibold text-ink-black">
-          {entry.title}
+          {contentEntry.title}
         </h1>
-        {entry.description && (
-          <p className="text-body text-ash">{entry.description}</p>
+        {contentEntry.description && (
+          <p className="text-body text-ash">{contentEntry.description}</p>
         )}
-        {entry.date && (
-          <time dateTime={entry.date} className="text-caption text-ash">
-            {entry.date}
+        {contentEntry.date && (
+          <time dateTime={contentEntry.date} className="text-caption text-ash">
+            {contentEntry.date}
           </time>
         )}
       </header>
       <div className="mdx-body">
-        <Body />
+        <ContentBody />
       </div>
     </article>
   );

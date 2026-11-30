@@ -1,18 +1,38 @@
 import { HomePage } from '@/page/home';
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from '@tanstack/react-query';
 
-import { getContent } from '@/shared/lib/content';
+import { getContentSummaries } from '@/shared/lib/content';
+import { contentQueryKeys } from '@/shared/model/content';
 
 export default async function Home() {
-  const [posts, notes, projects] = await Promise.all([
-    getContent('posts'),
-    getContent('notes'),
-    getContent('projects'),
+  const queryClient = new QueryClient();
+  const [postResult, noteResult, projectResult] = await Promise.allSettled([
+    getContentSummaries('posts'),
+    getContentSummaries('notes'),
+    getContentSummaries('projects'),
   ]);
+  if (postResult.status === 'fulfilled')
+    queryClient.setQueryData(contentQueryKeys.list('posts'), postResult.value);
+  if (noteResult.status === 'fulfilled')
+    queryClient.setQueryData(contentQueryKeys.list('notes'), noteResult.value);
+  if (projectResult.status === 'fulfilled')
+    queryClient.setQueryData(
+      contentQueryKeys.list('projects'),
+      projectResult.value,
+    );
   return (
-    <HomePage
-      posts={posts.slice(0, 3)}
-      notes={notes.slice(0, 4)}
-      projects={projects.slice(0, 3)}
-    />
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <HomePage
+        contentErrors={{
+          posts: postResult.status === 'rejected',
+          notes: noteResult.status === 'rejected',
+          projects: projectResult.status === 'rejected',
+        }}
+      />
+    </HydrationBoundary>
   );
 }

@@ -5,55 +5,91 @@ import path from 'node:path';
 
 import matter from 'gray-matter';
 
-export type ContentKind = 'posts' | 'notes' | 'projects';
-export interface ContentEntry {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  tags: string[];
-  body: string;
-}
+import type {
+  ContentEntry,
+  ContentKind,
+  ContentSummary,
+} from '@/shared/model/content';
 
-export async function getContent(kind: ContentKind): Promise<ContentEntry[]> {
-  const directory = path.join(process.cwd(), 'content', kind);
-  let files: string[];
+export async function getContent(
+  contentKind: ContentKind,
+): Promise<ContentEntry[]> {
+  const contentDirectory = path.join(process.cwd(), 'content', contentKind);
+  let contentFileNames: string[];
   try {
-    files = await readdir(directory);
+    contentFileNames = await readdir(contentDirectory);
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT')
+      return [];
     throw error;
   }
-  const entries = await Promise.all(
-    files
-      .filter((file) => file.endsWith('.mdx'))
-      .map(async (file) => {
-        const { data, content } = matter(
-          await readFile(path.join(directory, file), 'utf8'),
+
+  const contentFileResults = await Promise.allSettled(
+    contentFileNames
+      .filter((fileName) => fileName.endsWith('.mdx'))
+      .map(async (fileName) => {
+        const fileSource = await readFile(
+          path.join(contentDirectory, fileName),
+          'utf8',
         );
-        if (data.draft === true) return null;
-        if (typeof data.title !== 'string' || !data.title.trim())
-          throw new Error(`${file}: title is required`);
-        const date =
-          data.date instanceof Date
-            ? data.date.toISOString().slice(0, 10)
-            : String(data.date ?? '');
+        const { data: frontmatter, content: body } = matter(fileSource);
+        if (frontmatter.draft === true) return null;
+        if (
+          typeof frontmatter.title !== 'string' ||
+          !frontmatter.title.trim()
+        ) {
+          throw new Error(`${fileName}: title is required`);
+        }
+        const publishedDate =
+          frontmatter.date instanceof Date
+            ? frontmatter.date.toISOString().slice(0, 10)
+            : String(frontmatter.date ?? '');
         return {
-          slug: file.slice(0, -4),
-          title: data.title,
+          slug: fileName.slice(0, -4),
+          title: frontmatter.title,
           description:
-            typeof data.description === 'string' ? data.description : '',
-          date,
-          tags: Array.isArray(data.tags)
-            ? data.tags.filter((tag): tag is string => typeof tag === 'string')
+            typeof frontmatter.description === 'string'
+              ? frontmatter.description
+              : '',
+          date: publishedDate,
+          tags: Array.isArray(frontmatter.tags)
+            ? frontmatter.tags.filter(
+                (tag): tag is string => typeof tag === 'string',
+              )
             : [],
-          body: content,
+          body,
         };
       }),
   );
-  return entries
-    .filter((entry): entry is ContentEntry => entry !== null)
-    .sort(
-      (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+  const failedFileResults = contentFileResults.filter(
+    (result) => result.status === 'rejected',
+  );
+  if (failedFileResults.length > 0) {
+    throw new AggregateError(
+      failedFileResults.map((result) => result.reason),
+      `Failed to read ${contentKind} content`,
     );
+  }
+  return contentFileResults
+    .flatMap((result) =>
+      result.status === 'fulfilled' && result.value ? [result.value] : [],
+    )
+    .sort(
+      (firstEntry, secondEntry) =>
+        secondEntry.date.localeCompare(firstEntry.date) ||
+        firstEntry.title.localeCompare(secondEntry.title),
+    );
+}
+
+export async function getContentSummaries(
+  contentKind: ContentKind,
+): Promise<ContentSummary[]> {
+  const contentEntries = await getContent(contentKind);
+  return contentEntries.map(({ slug, title, description, date, tags }) => ({
+    slug,
+    title,
+    description,
+    date,
+    tags,
+  }));
 }
