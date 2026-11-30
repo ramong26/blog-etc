@@ -1,11 +1,10 @@
-import { PostsDetailPage } from '@/page/posts-detail';
+import { ContentDetail } from '@/shared/ui/ContentPage';
 
-interface PostsDetailProps {
-  params: Promise<{
-    id: string;
-  }>;
-}
-export default async function PostsDetail({ params }: PostsDetailProps) {
-  const resolvedParams = await params;
-  return <PostsDetailPage id={resolvedParams.id} />;
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return <ContentDetail kind="posts" slug={id} />;
 }

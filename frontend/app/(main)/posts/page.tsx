@@ -1,5 +1,5 @@
-import { PostsPage } from '@/page/posts';
+import { ContentIndex } from '@/shared/ui/ContentPage';
 
-export default function Posts() {
-  return <PostsPage />;
+export default function Page() {
+  return <ContentIndex kind="posts" />;
 }

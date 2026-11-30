@@ -1,29 +1,18 @@
 import { HomePage } from '@/page/home';
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
 
-import { getGithubProfileOverviewQuery } from '@/entities/github';
-import { getMemoListQuery } from '@/entities/memo';
-import { getPostListQuery } from '@/entities/post';
-import { getProjectListQuery } from '@/entities/project';
-
-export const revalidate = 300;
+import { getContent } from '@/shared/lib/content';
 
 export default async function Home() {
-  const queryClient = new QueryClient();
-
-  await Promise.all([
-    queryClient.fetchQuery(getGithubProfileOverviewQuery()),
-    queryClient.fetchQuery(getPostListQuery()),
-    queryClient.fetchQuery(getMemoListQuery()),
-    queryClient.fetchQuery(getProjectListQuery()),
+  const [posts, notes, projects] = await Promise.all([
+    getContent('posts'),
+    getContent('notes'),
+    getContent('projects'),
   ]);
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <HomePage />
-    </HydrationBoundary>
+    <HomePage
+      posts={posts.slice(0, 3)}
+      notes={notes.slice(0, 4)}
+      projects={projects.slice(0, 3)}
+    />
   );
 }

@@ -9,3 +9,52 @@ body {
   color: var(--color-charcoal);
   font-family: var(--font-af);
 }
+
+.mdx-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.mdx-body > * + * {
+  margin-top: 1.25rem;
+}
+.mdx-body h2,
+.mdx-body h3 {
+  color: var(--color-graphite);
+  font-weight: 600;
+  margin-top: 2rem;
+}
+.mdx-body h2 {
+  font-size: 1.5rem;
+}
+.mdx-body h3 {
+  font-size: 1.2rem;
+}
+.mdx-body a {
+  color: var(--color-cerulean);
+  text-decoration: underline;
+}
+.mdx-body ul,
+.mdx-body ol {
+  padding-left: 1.5rem;
+}
+.mdx-body ul {
+  list-style: disc;
+}
+.mdx-body ol {
+  list-style: decimal;
+}
+.mdx-body pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--color-linen);
+  border: 1px solid var(--color-mist);
+}
+.mdx-body blockquote {
+  border-left: 2px solid var(--color-mist);
+  padding-left: 1rem;
+  color: var(--color-ash);
+}
+.mdx-body img {
+  max-width: 100%;
+  height: auto;
+}
