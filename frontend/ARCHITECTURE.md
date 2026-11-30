@@ -36,7 +36,7 @@ MDX frontmatter의 최소 필드:
 ```yaml
 title: string
 description: string
-publishedAt: YYYY-MM-DD
+date: YYYY-MM-DD
 updatedAt: YYYY-MM-DD # 선택
 tags: string[]
 draft: boolean
@@ -58,8 +58,8 @@ image: string # 선택
 
 ## 데이터와 상태
 
-- MDX 콘텐츠에는 TanStack Query를 사용하지 않습니다.
-- 서버 API 상태가 생길 때만 TanStack Query를 사용합니다.
+- MDX 목록은 서버에서 읽은 메타데이터를 TanStack Query 캐시에 전달하고, 본문은 서버에서 렌더링합니다.
+- 개발 중 파일 변경은 페이지를 다시 요청할 때 반영하며, 정적 배포에는 재빌드가 필요합니다. 콘텐츠 종류별 오류를 독립적으로 표시합니다.
 - 여러 화면이 실제로 공유하는 클라이언트 상태에만 Zustand를 사용합니다.
 - 로딩, 오류, 빈 상태는 네트워크 데이터가 있는 화면에 함께 구현합니다.
 
