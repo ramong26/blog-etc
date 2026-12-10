@@ -7,8 +7,6 @@ import {
 } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
-import { useWakeUpServer } from '@/shared/hooks/useWakeUpServer';
-
 const makeQueryClient = () => {
   return new QueryClient({
     defaultOptions: {
@@ -40,7 +38,6 @@ export default function QueryProvider({
 }) {
   const queryClient = getQueryClient();
 
-  useWakeUpServer();
 
   return (
     <QueryClientProvider client={queryClient}>

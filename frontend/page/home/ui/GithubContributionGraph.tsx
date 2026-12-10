@@ -1,26 +1,21 @@
-import type { GithubProfileOverviewRes } from '@/entities/github/model/github-type';
 import { cn } from '@/shared/lib/cn';
 
 import { contributionDateFormatter } from '../model/contributionDateFormatter';
 import { getContributionColor } from '../model/getContributionColor';
+import type { GithubProfileData } from '../model/github-type';
 import {
   CONTRIBUTION_COLORS,
   MONTH_NAMES,
 } from '../model/github-contribution.constants';
 
 interface GithubContributionGraphProps {
-  contributions?: GithubProfileOverviewRes['contributions'];
+  contributions: GithubProfileData['contributions'];
 }
 
 export function GithubContributionGraph({
   contributions,
 }: GithubContributionGraphProps) {
-  if (!contributions) return null;
-
-  const weeks = Array.from(
-    { length: Math.ceil(contributions.weekly.days.length / 7) },
-    (_, index) => contributions.weekly.days.slice(index * 7, index * 7 + 7),
-  );
+  const { weeks } = contributions;
 
   return (
     <section className="w-full" aria-label="GitHub 기여 내역">
@@ -35,7 +30,7 @@ export function GithubContributionGraph({
 
             return (
               <span
-                key={week[0]?.date ?? index}
+                key={week[0].date}
                 className="w-2.75 flex-none text-caption-sm leading-none text-ash"
               >
                 {showMonth ? MONTH_NAMES[month] : ''}
@@ -45,43 +40,49 @@ export function GithubContributionGraph({
         </div>
 
         <div
-          className="grid grid-flow-col grid-rows-7 gap-0.75"
-          role="grid"
+          className="flex gap-0.75"
+          role="group"
           aria-label={`${contributions.total}개의 GitHub 기여`}
         >
-          {contributions.weekly.days.map((day, index) => (
-            <span
-              key={day.date}
-              className="group relative h-2.75 w-2.75"
-              role="gridcell"
-              aria-label={`${day.date}: ${day.contributionCount} contributions`}
+          {weeks.map((week, weekIndex) => (
+            <div
+              key={week[0].date}
+              className="grid w-2.75 shrink-0 grid-rows-7 gap-0.75"
             >
-              <span
-                className="block h-full w-full rounded-xs border border-black/5"
-                style={{
-                  backgroundColor: getContributionColor({
-                    count: day.contributionCount,
-                    colors: CONTRIBUTION_COLORS,
-                  }),
-                }}
-              />
-              <span
-                className={cn(
-                  `pointer-events-none absolute bottom-5 z-10 rounded-lg bg-ink-black px-3 py-2 text-caption font-semibold whitespace-nowrap text-paper opacity-0 shadow-sm transition-opacity duration-100 ease-out`,
-                  `motion-reduce:transition-none`,
-                  `group-hover:opacity-100 ${
-                    index < 70
-                      ? 'left-0'
-                      : index >= contributions.weekly.days.length - 70
-                        ? 'right-0'
-                        : 'left-1/2 -translate-x-1/2'
-                  }`,
-                )}
-              >
-                {day.contributionCount} contributions on{' '}
-                {contributionDateFormatter.format(new Date(day.date))}
-              </span>
-            </span>
+              {week.map((day) => (
+                <span
+                  key={day.date}
+                  className="group relative h-2.75 w-2.75"
+                  style={{ gridRow: new Date(day.date).getUTCDay() + 1 }}
+                  role="img"
+                  aria-label={`${day.date}: ${day.contributionCount} contributions`}
+                >
+                  <span
+                    className="block h-full w-full rounded-xs border border-black/5"
+                    style={{
+                      backgroundColor: getContributionColor({
+                        count: day.contributionCount,
+                        colors: CONTRIBUTION_COLORS,
+                      }),
+                    }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'pointer-events-none absolute bottom-5 z-10 rounded-lg bg-ink-black px-3 py-2 text-caption font-semibold whitespace-nowrap text-paper opacity-0 shadow-sm transition-opacity duration-100 ease-out group-hover:opacity-100 motion-reduce:transition-none',
+                      weekIndex < 10
+                        ? 'left-0'
+                        : weekIndex >= weeks.length - 10
+                          ? 'right-0'
+                          : 'left-1/2 -translate-x-1/2',
+                    )}
+                  >
+                    {day.contributionCount} contributions on{' '}
+                    {contributionDateFormatter.format(new Date(day.date))}
+                  </span>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
 

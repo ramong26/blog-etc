@@ -2,32 +2,40 @@
 
 ## 핵심 원칙
 
-첫 공개의 핵심은 글 열람입니다. 콘텐츠는 MDX와 Git을 원본으로 사용하고, 좋아요와 댓글 같은 상호작용만 이후 백엔드 API에 연결합니다.
+게시글·노트·프로젝트의 원본은 Git으로 관리하는 로컬 MDX입니다. Next.js App Router가 콘텐츠와 홈의 GitHub 프로필을 렌더링합니다.
 
 ```text
 MDX content ──> Next.js 정적 렌더링 ──> 게시글 열람
-NestJS API ──> 좋아요·댓글          ──> 선택적 상호작용
+GitHub GraphQL ──> Next.js 서버 ──> 홈의 프로필과 기여 내역
 ```
 
-백엔드 장애가 게시글 목록과 상세 렌더링을 막아서는 안 됩니다.
+GitHub 기여 내역은 24시간 캐시합니다. 조회 실패 시 홈에는 프로필 링크를 표시합니다.
 
 ## 폴더 역할
 
-현재 저장소 구조를 유지하며 필요한 범위에서만 정리합니다.
-
 ```text
 frontend/
-├─ app/          # App Router 라우트, 레이아웃, 메타데이터
-├─ page/         # 라우트별 화면 조합
-├─ widgets/      # 여러 페이지에서 쓰는 큰 UI 블록
-├─ entities/     # 게시글 등 도메인 타입과 데이터 접근
-├─ shared/       # 반복 사용되는 유틸과 상수
-└─ content/      # MDX 게시글과 콘텐츠 데이터
+├─ app/(main)/       # Home, Posts, Notes, Projects, Resume 라우트
+├─ page/
+│  ├─ home/         # 홈 UI와 GitHub 조회·검증
+│  ├─ posts/        # 목록·상세 UI, 분야 모델, content/의 글 원본
+│  ├─ notes/        # 목록·상세 UI와 노트 원본
+│  └─ projects/     # 목록·상세 UI와 프로젝트 원본
+├─ widgets/         # 헤더, 푸터, 콘텐츠 영역
+└─ shared/          # 여러 페이지가 실제로 쓰는 UI, MDX 처리, 유틸과 스타일
 ```
 
-- 새 계층은 실제 책임이 생길 때만 추가합니다.
-- 한 페이지에서만 쓰는 코드는 해당 페이지에 둡니다.
-- 공통화보다 변경 범위를 작게 유지하는 것을 우선합니다.
+| 화면 | 변경할 위치 |
+| --- | --- |
+| [Home](page/home/) | 최근 콘텐츠의 제목·개수는 [content-sections.ts](page/home/model/content-sections.ts), 화면은 `ui/` |
+| [Posts](page/posts/) | 목록과 분야 선택은 `PostsPage.tsx`, 상세는 `PostDetailPage.tsx`, 분야 값 변환은 [getPostCategory.ts](page/posts/model/getPostCategory.ts) |
+| [Notes](page/notes/) | 노트 목록은 `NotesPage.tsx`, 상세는 `NoteDetailPage.tsx` |
+| [Projects](page/projects/) | 프로젝트 목록은 `ProjectsPage.tsx`, 상세는 `ProjectDetailPage.tsx` |
+
+- 각 `page/<화면>/`은 하나의 기능 단위입니다. `index.ts`는 대표 화면 하나를 공개하고, 상세 라우트는 같은 페이지의 상세 UI 파일을 직접 가져옵니다.
+- MDX 원본은 [각 페이지의 `content/` 폴더](MDX.md)에 둡니다. 목록·상세 레이아웃, 빈 상태, Posts의 분야 필터는 페이지가 소유합니다.
+- 클라이언트에서도 쓸 수 있는 공용 UI는 [shared/ui/index.ts](shared/ui/index.ts)에서 가져옵니다. 서버 전용 [MDX 조회](shared/lib/getMdxContent.ts)와 [본문 렌더링](shared/ui/MdxBody.tsx)은 서버 컴포넌트에서 해당 파일을 직접 가져옵니다.
+- [홈의 GitHub 조회](page/home/model/getGithubProfile.ts)는 캐시와 요청을 담당하고, [GitHub 검증](page/home/model/github-validation.ts)은 응답 데이터를 확인합니다.
 
 ## 콘텐츠 모델
 
@@ -37,14 +45,14 @@ MDX frontmatter의 최소 필드:
 title: string
 description: string
 date: YYYY-MM-DD
-updatedAt: YYYY-MM-DD # 선택
 tags: string[]
+category: frontend | backend | experiments | etc # Posts에서만 사용
 draft: boolean
-image: string # 선택
 ```
 
 - URL은 파일명 기반의 안정적인 slug를 사용합니다.
-- 초안은 프로덕션 목록과 sitemap에서 제외합니다.
+- Posts에서 분야가 비어 있거나 등록되지 않은 값이면 ETC에 표시합니다.
+- 초안은 공개 목록과 상세에서 제외합니다.
 - frontmatter 검증 실패는 빌드에서 발견되어야 합니다.
 - 콘텐츠 본문은 데이터베이스에 중복 저장하지 않습니다.
 
@@ -58,7 +66,7 @@ image: string # 선택
 
 ## 데이터와 상태
 
-- MDX 목록은 서버에서 읽은 메타데이터를 TanStack Query 캐시에 전달하고, 본문은 서버에서 렌더링합니다.
+- Home과 Posts 목록은 서버에서 읽은 메타데이터를 TanStack Query 캐시에 전달합니다. Notes와 Projects 목록, MDX 상세 본문은 서버에서 렌더링합니다.
 - 개발 중 파일 변경은 페이지를 다시 요청할 때 반영하며, 정적 배포에는 재빌드가 필요합니다. 콘텐츠 종류별 오류를 독립적으로 표시합니다.
 - 여러 화면이 실제로 공유하는 클라이언트 상태에만 Zustand를 사용합니다.
 - 로딩, 오류, 빈 상태는 네트워크 데이터가 있는 화면에 함께 구현합니다.

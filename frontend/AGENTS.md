@@ -1,114 +1,50 @@
-# AGENTS.md
+# 프론트엔드 에이전트 지침
 
-## 적용 범위
+이 문서는 `frontend/` 하위 작업에 적용합니다.
 
-- 이 문서는 `frontend/` 하위 작업에 적용함
-- 루트 `AGENTS.md`와 `.agents/git-pr-rules.md` 함께 확인함
+## 읽기 순서
 
----
+1. [루트 AGENTS.md](../AGENTS.md)에서 저장소 공통 규칙을 확인합니다.
+2. [ARCHITECTURE.md](ARCHITECTURE.md)에서 라우트, 화면 소유 위치와 데이터 진입점을 찾습니다. 관련 코드와 실제 사용처를 확인한 뒤 남은 범위 결정만 사용자에게 묻습니다.
+3. 아래 표에서 작업에 해당하는 문서를 확인합니다.
 
-## 환경
+| 문서 | 확인할 내용 |
+| --- | --- |
+| [프로젝트 README](../README.md) | 블로그의 목표와 공개 범위 |
+| [프론트엔드 README](README.md) | Next.js 실행, 빌드와 GitHub 환경 변수 |
+| [DESIGN.md](DESIGN.md) | 색상, 타이포그래피, 간격을 포함한 디자인 기준 |
+| [MDX 작성 안내](MDX.md) | 페이지별 원본 위치, 파일 이름, frontmatter와 Posts 분야 |
+| [RULES.md](RULES.md) | 브랜치, 커밋, 리뷰와 병합 규칙 |
+| [PR 템플릿](../.github/PULL_REQUEST_TEMPLATE.md) | PR 설명에 넣을 항목 |
 
-- 런타임 Node.js
-- 패키지 매니저 pnpm
-- 프레임워크 Next.js App Router
-- 언어 TypeScript, React
-- 스타일 Tailwind CSS, shadcn/ui 계열 컴포넌트
-- 상태와 데이터 흐름 TanStack Query, Zustand, ky
+## 폴더별 책임
 
----
+| 경로 | 책임 |
+| --- | --- |
+| [app/](app/) | Next.js App Router 진입점, 레이아웃, Provider, 서버 데이터 전달 |
+| [page/home/](page/home/) | 홈 화면, 최근 콘텐츠 목록과 섹션 설정, GitHub 모델과 조회 |
+| [page/posts/](page/posts/) | Posts 목록·필터·상세, 분야 설정과 값 변환, 글 원본 |
+| [page/notes/](page/notes/) | Notes 목록·상세와 노트 원본 |
+| [page/projects/](page/projects/) | Projects 목록·상세와 프로젝트 원본 |
+| [widgets/](widgets/) | 헤더, 푸터, 페이지 폭을 담당하는 레이아웃 블록 |
+| [shared/](shared/) | 실제로 여러 화면이 쓰는 UI, MDX 처리, 아이콘, 스타일과 유틸리티 |
+| [shared/ui/](shared/ui/) | 공용 컴포넌트와 공개 진입점 `index.ts`, 서버에서 쓰는 MDX 본문 |
 
-## 구조 기준
+## 변경 규칙
 
-- 현재 프론트엔드는 FSD 구조를 따르는 것으로 확인함
-- `app`은 Next.js 라우팅과 레이아웃 담당함
-- `page`는 페이지 단위 조합 담당함
-- `widgets`는 페이지를 구성하는 큰 UI 블록 담당함
-- `shared`는 공통 UI, 유틸, 상수 담당함
+- `page/<이름>/`을 기능 단위로 사용합니다. 화면의 컴포넌트는 `ui/`, 타입과 데이터는 `model/`, 화면 전용 훅과 상수는 필요할 때 `hooks/`와 `constants/`에 둡니다.
+- 페이지 안에서는 같은 페이지 파일과 `shared/`를 사용합니다. 여러 페이지가 함께 쓰게 된 코드는 호출부를 확인한 뒤 `shared/`로 옮깁니다.
+- `page/<이름>/index.ts`는 `ui/`의 대표 화면 컴포넌트 하나를 공개합니다. 상세 라우트는 같은 페이지의 상세 컴포넌트 파일을 직접 가져옵니다. 모델·타입·훅·상수도 쓰는 곳에서 실제 파일을 직접 가져옵니다.
+- 각 페이지가 자신의 목록, 상세, 필터와 MDX 원본을 소유합니다. 여러 페이지가 쓰는 MDX 파일 조회와 렌더링은 `shared/`의 해당 파일을 직접 가져옵니다.
+- [shared/ui/index.ts](shared/ui/index.ts)는 클라이언트에서도 쓸 수 있는 공용 UI의 공개 진입점입니다. 서버 전용 [MdxBody.tsx](shared/ui/MdxBody.tsx)는 상세 화면에서 직접 가져옵니다.
+- 구조를 정할 때는 이 문서와 [ARCHITECTURE.md](ARCHITECTURE.md)에 기록된 현재 레포의 배치를 기준으로 삼습니다. 스킬의 폴더 예시는 실제 책임을 확인하는 데 사용합니다.
+- 서버 컴포넌트를 기본으로 두고, 브라우저 상태와 이벤트를 처리하는 파일에만 `'use client'`를 붙입니다. 서버·클라이언트 사이에는 직렬화할 수 있는 props를 전달합니다.
+- GitHub 토큰은 서버 환경에 둡니다. 조회와 응답 검증은 `page/home/model/`에 둡니다.
+- 컴포넌트 props와 페이지 params는 이름 있는 interface로 선언합니다. 화면 전용 상태는 해당 화면에 두고, 여러 화면이 실제로 공유하는 클라이언트 상태에만 Zustand를 사용합니다.
+- 기본 UI는 기존 `shared/ui` 또는 shadcn/ui부터 확인합니다. 아이콘은 기존 아이콘과 프로젝트에 설치된 라이브러리를 우선 확인합니다.
 
-```text
-frontend/
-├─ app/
-│  ├─ (main)/
-│  │  ├─ landing/
-│  │  ├─ posts/
-│  │  └─ projects/
-│  ├─ shared/
-│  ├─ globals.css
-│  ├─ layout.tsx
-│  └─ page.tsx
-├─ page/
-│  ├─ home/
-│  │  ├─ model/
-│  │  └─ ui/
-│  ├─ landing/
-│  │  └─ ui/
-│  └─ posts/
-│     ├─ model/
-│     └─ ui/
-├─ widgets/
-│  ├─ archive-layout/
-│  │  ├─ model/
-│  │  └─ ui/
-│  ├─ header/
-│  │  ├─ model/
-│  │  └─ ui/
-│  └─ post-list/
-│     ├─ model/
-│     └─ ui/
-├─ shared/
-│  ├─ constants/
-│  ├─ lib/
-│  └─ ui/
-├─ public/
-├─ package.json
-└─ tsconfig.json
-```
+## 작업 종료 전 확인
 
----
-
-## 작업 규칙
-
-- 스타일링 작업은 `DESIGN.md`에서 확인함
-- 라우팅은 `app/`에서 확인함
-- 화면 조합은 `page/`에서 확인함
-- 페이지 공통 블록은 `widgets/` 재사용 가능함
-- 공통 UI, 유틸, 상수는 `shared/` 재사용 가능함
-- 컴포넌트 props와 페이지 params는 이름이 있는 별도 interface로 선언함
-- 서버 컴포넌트를 기본으로 판단함
-- 브라우저 API, 상태, 이벤트 핸들러 필요 시에만 `"use client"` 사용함
-- API 호출은 `ky` 기반 클라이언트와 TanStack Query 흐름 우선 확인함
-- 클라이언트 전역 상태는 필요한 경우에만 Zustand 사용함
-- 기존 `shared/ui` 또는 shadcn/ui 컴포넌트 재사용 가능 여부 먼저 확인함
-- 아이콘은 `lucide-react` 우선 사용함
-- 불필요한 `console`, 미사용 import, `any`는 남기지 않음
-
----
-
-## 명령어
-
-루트에서 실행 가능함
-
-```bash
-pnpm --filter blog-etc dev
-pnpm --filter blog-etc build
-pnpm --filter blog-etc lint
-```
-
-`frontend/` 폴더 안에서 실행 가능함
-
-```bash
-pnpm dev
-pnpm build
-pnpm lint
-```
-
----
-
-## UI 확인 기준
-
-- 모바일과 데스크톱 반응형 확인함
-- 텍스트가 버튼, 카드, 헤더 밖으로 넘치지 않는지 확인함
-- hover, focus, disabled, loading 상태 확인함
-- 로딩, 에러, 빈 상태 확인함
-- 시각 변경이 있으면 브라우저로 확인 가능함
+- 루트에서 `pnpm --filter blog-etc lint`와 `pnpm --filter blog-etc build`를 실행합니다. 빌드에는 타입 검사도 포함됩니다.
+- 변경된 라우트의 목록, 상세, 빈 상태, 오류를 확인합니다. 화면 상호작용을 바꿨다면 키보드와 좁은 화면에서도 확인합니다.
+- 이동한 파일의 호출부와 문서 링크를 확인합니다. 새 문서는 이 파일의 읽기 순서 표에 연결합니다.

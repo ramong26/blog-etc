@@ -5,8 +5,8 @@ import {
   QueryClient,
 } from '@tanstack/react-query';
 
-import { getContentSummaries } from '@/shared/lib/content';
-import { contentQueryKeys } from '@/shared/model/content';
+import { getContentSummaries } from '@/shared/lib/getMdxContent';
+import { contentQueryKeys } from '@/shared/model/mdx-content';
 
 export default async function Home() {
   const queryClient = new QueryClient();

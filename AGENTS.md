@@ -16,10 +16,9 @@
 
 ## 작업 진입 규칙
 
-- 프론트엔드 작업 시: `frontend/AGENTS.md` 반드시 먼저 읽음
-- 백엔드 작업 시: `backend/AGENTS.md` 반드시 먼저 읽음
+- 프론트엔드 작업 시 [frontend/AGENTS.md](frontend/AGENTS.md)를 먼저 읽음
 - 역할별 에이전트 호출 시: `.codex/agents/*.toml` 및 `.agents/agents.md` 반드시 먼저 읽음
-- Git 작업 시 (커밋/PR/브랜치): `.agents/git-pr-rules.md` 반드시 먼저 읽음
+- Git 작업 시 [협업 규칙](frontend/RULES.md)과 [PR 템플릿](.github/PULL_REQUEST_TEMPLATE.md)을 먼저 확인함
 
 ---
 
@@ -28,30 +27,15 @@
 ```text
 .
 ├─ AGENTS.md
+├─ README.md
 ├─ .agents/
-│  ├─ agents.md
-│  ├─ backend-agent.md
-│  ├─ design-agent.md
-│  ├─ frontend-agent.md
-│  ├─ fullstack-agent.md
-│  ├─ git-pr-rules.md
-│  ├─ review-agent.md
 │  └─ skills/
-│     └─ react-best-practices/
-│        ├─ SKILL.md
-│        └─ AGENTS.md
-├─ .codex/
-│  └─ agents/
-│     ├─ backend.toml
-│     ├─ designer.toml
-│     ├─ frontend.toml
-│     ├─ fullstack.toml
-│     └─ reviewer.toml
-├─ backend/
-│  └─ AGENTS.md
+├─ .github/
+│  └─ PULL_REQUEST_TEMPLATE.md
 ├─ frontend/
-│  └─ AGENTS.md
-├─ package/
+│  ├─ AGENTS.md
+│  ├─ ARCHITECTURE.md
+│  └─ page/
 ├─ package.json
 ├─ pnpm-workspace.yaml
 └─ turbo.json

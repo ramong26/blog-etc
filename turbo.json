@@ -7,7 +7,7 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["API_BASE_URL"],
+      "env": ["GITHUB_USERNAME", "GITHUB_TOKEN"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "lint": {
