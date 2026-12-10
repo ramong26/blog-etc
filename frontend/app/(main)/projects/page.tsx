@@ -1,5 +1,5 @@
-import { ContentIndex } from '@/shared/ui/ContentPage';
+import { ProjectsPage } from '@/page/projects';
 
 export default function Page() {
-  return <ContentIndex kind="projects" />;
+  return <ProjectsPage />;
 }

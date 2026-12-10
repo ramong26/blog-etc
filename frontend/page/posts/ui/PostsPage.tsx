@@ -2,64 +2,72 @@
 
 import { useState } from 'react';
 
-import { PostCardList } from '@/widgets/post-list';
-import { cn } from '@/shared/lib/cn';
-import { Title } from '@/shared/ui/Title';
+import { useContentSummaries } from '@/shared/hooks/useContentSummaries';
+import { ContentEntryLink } from '@/shared/ui';
 
-import {
-  POST_PAGE_FILTER_MOCK,
-  PostPageFilter,
-} from '../model/post-page-filter.mock';
+import { getPostCategory } from '../model/getPostCategory';
+import { postCategories, type PostCategory } from '../model/post-category';
 
-export function PostsPage() {
-  const [selectedFilter, setSelectedFilter] = useState<PostPageFilter>(
-    POST_PAGE_FILTER_MOCK[0],
-  );
-  const selectedCategory =
-    selectedFilter === POST_PAGE_FILTER_MOCK[0] ? undefined : selectedFilter;
+const categoryOptions = [
+  { value: undefined, label: 'All' },
+  ...postCategories,
+];
+
+interface PostsPageProps {
+  hasLoadError: boolean;
+}
+
+export function PostsPage({ hasLoadError }: PostsPageProps) {
+  const [category, setCategory] = useState<PostCategory>();
+  const posts = useContentSummaries('posts');
+  const visiblePosts = category
+    ? posts.filter((post) => getPostCategory(post.category) === category)
+    : posts;
 
   return (
-    <div className="flex flex-col gap-20">
-      <section
-        className="flex flex-col gap-4"
-        aria-labelledby="all-posts-title"
-      >
-        <div className="flex flex-col gap-10">
-          <Title id="all-posts-title" text="# All Posts" />
-
-          <nav
-            aria-label="게시글 카테고리"
-            role="tablist"
-            className="flex gap-6"
-          >
-            {POST_PAGE_FILTER_MOCK.map((filter) => {
-              const isSelected = selectedFilter === filter;
-
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedFilter(filter)}
-                  className={cn(
-                    'relative shrink-0 cursor-pointer py-1 pb-3 text-subheading transition-colors',
-                    'focus-visible:ring-2 focus-visible:ring-signal-blue focus-visible:outline-none',
-                    'after:absolute after:right-0 after:bottom-0 after:left-0 after:h-px after:origin-left after:bg-twilight after:transition-transform',
-                    isSelected
-                      ? 'font-semibold text-graphite after:scale-x-100'
-                      : 'font-medium text-ash after:scale-x-0 hover:text-graphite hover:after:scale-x-100',
-                  )}
-                >
-                  {filter.name}
-                </button>
-              );
-            })}
-          </nav>
+    <section className="flex flex-col gap-8">
+      <h1 className="text-heading-sm font-semibold text-ink-black">Posts</h1>
+      {hasLoadError ? (
+        <p role="alert" className="border-y border-mist py-8 text-ash">
+          콘텐츠를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-6">
+          <div role="group" aria-label="게시글 분야" className="flex flex-wrap gap-2">
+            {categoryOptions.map(({ value, label }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={category === value}
+                onClick={() => setCategory(value)}
+                className="min-h-11 rounded-lg border border-transparent px-3 text-body text-ash hover:text-ink-black focus-visible:outline-2 focus-visible:outline-signal-blue aria-pressed:border-mist aria-pressed:bg-linen aria-pressed:font-semibold aria-pressed:text-ink-black"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {visiblePosts.length === 0 ? (
+            <p
+              role="status"
+              className="border-y border-mist py-8 text-body text-ash"
+            >
+              {category
+                ? '이 분야에는 아직 발행된 글이 없어요.'
+                : '아직 발행된 글이 없어요.'}
+            </p>
+          ) : (
+            <div className="divide-y divide-mist border-y border-mist">
+              {visiblePosts.map((post) => (
+                <ContentEntryLink
+                  key={post.slug}
+                  entry={post}
+                  href={`/posts/${post.slug}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
-
-        <PostCardList category={selectedCategory} />
-      </section>
-    </div>
+      )}
+    </section>
   );
 }

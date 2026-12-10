@@ -1,35 +1,40 @@
-'use client';
-
 import Image from 'next/image';
 
-import { useQuery } from '@tanstack/react-query';
-
-import { getGithubProfileOverviewQuery } from '@/entities/github';
+import {
+  getGithubProfile,
+  githubProfileUrl,
+  githubUsername,
+} from '../model/getGithubProfile';
 
 import { GithubContributionGraph } from './GithubContributionGraph';
 
-export function GithubProfile() {
-  const { data } = useQuery({
-    ...getGithubProfileOverviewQuery(),
-    staleTime: 300000,
-    retry: false,
-  });
-  if (!data) return null;
+export async function GithubProfile() {
+  const profile = await getGithubProfile();
+  const username = profile?.username ?? githubUsername;
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-4">
-        {data.avatarUrl && (
+        {profile?.avatarUrl && (
           <Image
-            src={data.avatarUrl}
-            alt={`${data.username} 프로필 이미지`}
+            src={profile.avatarUrl}
+            alt=""
             width={64}
             height={64}
             className="rounded-2xl"
           />
         )}
-        <span className="text-body text-ash">{data.username}</span>
+        <a className="text-body text-ash hover:text-signal-blue" href={githubProfileUrl}>
+          {username}
+        </a>
       </div>
-      <GithubContributionGraph contributions={data.contributions} />
+      {profile ? (
+        <GithubContributionGraph contributions={profile.contributions} />
+      ) : (
+        <p className="text-caption text-ash">
+          GitHub 기여 내역을 불러올 수 없습니다.
+        </p>
+      )}
     </div>
   );
 }

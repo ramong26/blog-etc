@@ -1,27 +1,19 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
-import type { ContentKind } from '@/shared/model/content';
-import { ContentList } from '@/shared/ui/ContentList';
+import type { ContentKind } from '@/shared/model/mdx-content';
 
+import { contentSections } from '../model/content-sections';
+import { githubProfileUrl } from '../model/getGithubProfile';
 import { GithubProfile } from './GithubProfile';
+import { HomeContentList } from './HomeContentList';
 
 interface HomePageProps {
   contentErrors: Record<ContentKind, boolean>;
 }
 
-interface HomeContentSection {
-  kind: ContentKind;
-  title: string;
-  limit: number;
-}
-
 export function HomePage({ contentErrors }: HomePageProps) {
-  const contentSections: HomeContentSection[] = [
-    { kind: 'posts', title: 'Recent Posts', limit: 3 },
-    { kind: 'notes', title: 'Recent Memos', limit: 4 },
-    { kind: 'projects', title: 'Projects', limit: 3 },
-  ];
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
       <section className="flex flex-col gap-6">
@@ -32,10 +24,18 @@ export function HomePage({ contentErrors }: HomePageProps) {
           <span className="text-body text-ash">개발자</span>
         </div>
         <p className="text-body leading-relaxed text-ash">언젠가 짱이 될거야</p>
-        <GithubProfile />
+        <Suspense
+          fallback={
+            <p role="status" className="text-caption text-ash">
+              GitHub 기여 내역을 불러오는 중입니다.
+            </p>
+          }
+        >
+          <GithubProfile />
+        </Suspense>
         <div className="flex items-center gap-4">
           <Link
-            href="https://github.com/ramong26"
+            href={githubProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -73,7 +73,7 @@ export function HomePage({ contentErrors }: HomePageProps) {
               콘텐츠를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
             </p>
           ) : (
-            <ContentList kind={kind} limit={limit} />
+            <HomeContentList kind={kind} limit={limit} />
           )}
         </section>
       ))}

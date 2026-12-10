@@ -1,3 +1,5 @@
-import { ContentIndex } from '@/shared/ui/ContentPage';
+import { NotesPage } from '@/page/notes';
 
-export default function Page() { return <ContentIndex kind="notes" />; }
+export default function Page() {
+  return <NotesPage />;
+}
