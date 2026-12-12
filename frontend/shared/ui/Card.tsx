@@ -42,7 +42,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-description"
-      className={cn('font-af text-subheading text-ash', className)}
+      className={cn('font-af text-18 text-ash', className)}
       {...props}
     />
   );

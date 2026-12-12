@@ -18,16 +18,16 @@ interface PostsPageProps {
 
 export function PostsPage({ hasLoadError }: PostsPageProps) {
   const [category, setCategory] = useState<PostCategory>();
+
   const posts = useContentSummaries('posts');
+
   const visiblePosts = category
     ? posts.filter((post) => getPostCategory(post.category) === category)
     : posts;
 
   return (
     <section id="posts-page" className="flex flex-col gap-7 break-keep">
-      <h1 className="text-[30px] leading-tight font-bold tracking-tight text-ink-black">
-        Posts
-      </h1>
+      <h1 className="text-30 font-bold text-ink-black">Posts</h1>
       {hasLoadError ? (
         <p role="alert" className="border-y border-mist py-8 text-ash">
           콘텐츠를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
@@ -45,7 +45,7 @@ export function PostsPage({ hasLoadError }: PostsPageProps) {
                 type="button"
                 aria-pressed={category === value}
                 onClick={() => setCategory(value)}
-                className="min-h-11 cursor-pointer px-2.5 text-body font-medium text-ash hover:text-ink-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-pressed:font-bold aria-pressed:text-ink-black"
+                className="min-h-11 cursor-pointer px-2.5 text-15 font-medium text-ash hover:text-ink-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-pressed:font-bold aria-pressed:text-ink-black"
               >
                 {label}
               </button>
@@ -54,7 +54,7 @@ export function PostsPage({ hasLoadError }: PostsPageProps) {
           {visiblePosts.length === 0 ? (
             <p
               role="status"
-              className="border-y border-mist py-8 text-body text-ash"
+              className="border-y border-mist py-8 text-15 text-ash"
             >
               {category
                 ? '이 분야에는 아직 발행된 글이 없어요.'

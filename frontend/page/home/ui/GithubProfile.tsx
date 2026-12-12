@@ -16,7 +16,7 @@ export function GithubProfile() {
           <ProfileIntro username={githubUsername} />
           <p
             role="status"
-            className="hidden rounded-lg border border-mist bg-linen px-4 py-3 text-caption text-ash sm:block"
+            className="hidden rounded-lg border border-mist bg-linen px-4 py-3 text-12 text-ash sm:block"
           >
             GitHub 기여 내역을 불러오는 중입니다.
           </p>
@@ -40,7 +40,7 @@ async function GithubProfileContent() {
       {profile ? (
         <GithubContributionGraph contributions={profile.contributions} />
       ) : (
-        <p className="hidden rounded-lg border border-mist bg-linen px-4 py-3 text-caption text-ash sm:block">
+        <p className="hidden rounded-lg border border-mist bg-linen px-4 py-3 text-12 text-ash sm:block">
           GitHub 기여 내역을 불러올 수 없습니다.
         </p>
       )}
@@ -58,7 +58,7 @@ function ProfileIntro({ username, avatarUrl }: ProfileIntroProps) {
     <section aria-labelledby="home-profile">
       <div className="flex items-center gap-4">
         <div
-          className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-mist bg-[#f0f2ef] text-2xl font-semibold text-ash"
+          className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-mist bg-[#f0f2ef] text-24 font-semibold text-ash"
           aria-hidden="true"
         >
           {avatarUrl ? (
@@ -76,14 +76,14 @@ function ProfileIntro({ username, avatarUrl }: ProfileIntroProps) {
         <div className="min-w-0">
           <h1
             id="home-profile"
-            className="text-[30px] leading-tight font-bold tracking-tight break-all text-ink-black"
+            className="text-30 font-bold break-all text-ink-black"
           >
             {username}
           </h1>
-          <p className="mt-1 text-sm font-medium text-ash">김수연 · 개발자</p>
+          <p className="mt-1 text-15 font-medium text-ash">김수연 · 개발자</p>
         </div>
       </div>
-      <p className="mt-5 text-[17px] leading-relaxed text-charcoal">
+      <p className="mt-5 text-18 text-charcoal">
         언젠가 짱이 될거야
       </p>
       <ul className="mt-6 flex flex-wrap gap-2" aria-label="프로필 링크">
@@ -95,7 +95,7 @@ function ProfileIntro({ username, avatarUrl }: ProfileIntroProps) {
               rel={
                 href.startsWith('https:') ? 'noopener noreferrer' : undefined
               }
-              className="flex min-h-10 items-center gap-2 rounded-lg border border-mist bg-paper px-3.5 text-sm font-medium text-graphite hover:border-fog hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="flex min-h-10 items-center gap-2 rounded-lg border border-mist bg-paper px-3.5 text-15 font-medium text-graphite hover:border-fog hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
               <Icon aria-hidden="true" className="size-4" />
               {label}

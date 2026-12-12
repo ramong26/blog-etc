@@ -19,7 +19,7 @@ export function GithubContributionGraph({
 
   return (
     <section className="hidden sm:block" aria-label="GitHub 기여 내역">
-      <div className="mb-3 flex items-center justify-between gap-4 text-caption text-ash">
+      <div className="mb-3 flex items-center justify-between gap-4 text-12 text-ash">
         <p>
           <strong className="font-semibold text-graphite">
             {contributions.total.toLocaleString('en-US')}
@@ -27,7 +27,7 @@ export function GithubContributionGraph({
           contributions in the last year
         </p>
         <div
-          className="flex items-center gap-1 text-caption-sm"
+          className="flex items-center gap-1 text-12"
           aria-label="기여도 범례"
         >
           <span className="mr-1">Less</span>
@@ -56,7 +56,7 @@ export function GithubContributionGraph({
           return (
             <span
               key={firstDate}
-              className="min-w-0 flex-1 text-[11px] leading-none whitespace-nowrap text-ash"
+              className="min-w-0 flex-1 text-12 whitespace-nowrap text-ash"
             >
               {showMonth ? MONTH_NAMES[month - 1] : ''}
             </span>
@@ -94,7 +94,7 @@ export function GithubContributionGraph({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute bottom-5 z-10 rounded-lg bg-ink-black px-3 py-2 text-caption font-semibold whitespace-nowrap text-paper opacity-0 shadow-sm transition-opacity duration-100 ease-out group-hover:opacity-100 motion-reduce:transition-none',
+                    'pointer-events-none absolute bottom-5 z-10 rounded-lg bg-ink-black px-3 py-2 text-12 font-semibold whitespace-nowrap text-paper opacity-0 shadow-sm transition-opacity duration-100 ease-out group-hover:opacity-100 motion-reduce:transition-none',
                     weekIndex < 10
                       ? 'left-0'
                       : weekIndex >= weeks.length - 10

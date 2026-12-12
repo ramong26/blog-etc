@@ -6,7 +6,7 @@ export function Title({ text, id }: TitleProps) {
   return (
     <h2
       id={id ?? undefined}
-      className="text-heading-sm font-semibold text-ink-black"
+      className="text-27 font-semibold text-ink-black"
     >
       {text}
     </h2>

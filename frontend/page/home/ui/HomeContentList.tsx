@@ -27,21 +27,19 @@ function HomeMemo({ entry, href }: HomeEntryProps) {
     <Link
       href={href}
       className={cn(
-        'group relative flex min-h-40 flex-col gap-2 overflow-hidden rounded-sm border border-mist bg-paper p-3.5 hover:border-fog sm:aspect-[4/5] sm:p-4',
+        'group relative flex min-h-40 flex-col gap-2 rounded-sm border border-mist bg-paper p-3.5 hover:border-fog sm:p-4',
         entryFocus,
       )}
     >
-      <h3 className="line-clamp-2 text-body-sm leading-snug font-bold break-words text-blue-700 group-hover:text-blue-900 sm:truncate">
+      <h3 className="text-15 font-bold break-words text-blue-700 group-hover:text-blue-900">
         {entry.title}
       </h3>
       {entry.description && (
-        <p className="line-clamp-4 text-caption leading-relaxed break-words text-charcoal sm:line-clamp-5">
-          {entry.description}
-        </p>
+        <p className="text-12 break-words text-charcoal">{entry.description}</p>
       )}
       {entry.date && (
         <time
-          className="mt-auto text-[11px] font-medium text-ash tabular-nums"
+          className="mt-auto text-12 font-medium text-ash tabular-nums"
           dateTime={entry.date}
         >
           {monthAndDay}
@@ -68,26 +66,29 @@ function HomeProject({ entry, href }: HomeEntryProps) {
     >
       <div
         aria-hidden="true"
-        className="grid aspect-[16/10] place-items-center bg-[#eef1ed] text-5xl font-semibold tracking-tight text-ash/45"
+        className="grid aspect-[16/10] place-items-center bg-[#eef1ed] text-48 font-semibold text-ash/45"
       >
-        {entry.title.trim().slice(0, 1).toUpperCase()}
+        {entry.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={entry.image} alt="" className="size-full object-cover" />
+        ) : (
+          entry.title.trim().slice(0, 1).toUpperCase()
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 border-t border-mist p-4 sm:px-5 sm:py-[18px]">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-subheading leading-snug font-bold break-words text-ink-black group-hover:text-blue-700">
+          <h3 className="text-18 font-bold break-words text-ink-black group-hover:text-blue-700">
             {entry.title}
           </h3>
           <span
             aria-hidden="true"
-            className="shrink-0 text-lg leading-snug text-ash group-hover:text-blue-700"
+            className="shrink-0 text-18 text-ash group-hover:text-blue-700"
           >
             ↗
           </span>
         </div>
         {entry.description && (
-          <p className="line-clamp-2 text-sm leading-relaxed break-words text-ash">
-            {entry.description}
-          </p>
+          <p className="text-15 break-words text-ash">{entry.description}</p>
         )}
         {(entry.tags.length > 0 || entry.date) && (
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3">
@@ -96,7 +97,7 @@ function HomeProject({ entry, href }: HomeEntryProps) {
                 {entry.tags.map((tag, index) => (
                   <li
                     key={`${index}-${tag}`}
-                    className="rounded-md bg-blue-50 px-2 py-1.5 text-xs leading-none font-medium break-all text-blue-700"
+                    className="rounded-md bg-blue-50 px-2 py-1.5 text-12 font-medium break-all text-blue-700"
                   >
                     {tag}
                   </li>
@@ -106,7 +107,7 @@ function HomeProject({ entry, href }: HomeEntryProps) {
             {entry.date && (
               <time
                 className={cn(
-                  'shrink-0 text-xs font-medium text-ash tabular-nums',
+                  'shrink-0 text-12 font-medium text-ash tabular-nums',
                   'ml-auto',
                 )}
                 dateTime={entry.date}
@@ -140,7 +141,7 @@ export function HomeContentList({ kind, limit }: HomeContentListProps) {
     return (
       <p
         role="status"
-        className="rounded-lg border border-mist bg-linen px-4 py-6 text-body-sm text-ash"
+        className="rounded-lg border border-mist bg-linen px-4 py-6 text-15 text-ash"
       >
         {kind === 'posts'
           ? '아직 발행된 글이 없어요.'

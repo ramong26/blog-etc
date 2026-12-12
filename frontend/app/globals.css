@@ -4,6 +4,10 @@
 @import '../shared/styles/tokens/color.css';
 @import '../shared/styles/tokens/font.css';
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--color-parchment);
   color: var(--color-charcoal);
@@ -15,7 +19,7 @@ body {
 }
 
 .mdx-body {
-  line-height: 1.8;
+  @apply text-18;
   overflow-wrap: anywhere;
 }
 .mdx-body > * + * {
@@ -28,10 +32,10 @@ body {
   margin-top: 2rem;
 }
 .mdx-body h2 {
-  font-size: 1.5rem;
+  @apply text-24;
 }
 .mdx-body h3 {
-  font-size: 1.2rem;
+  @apply text-21;
 }
 .mdx-body a {
   color: var(--color-cerulean);

@@ -5,13 +5,16 @@ import path from 'node:path';
 
 import matter from 'gray-matter';
 
+import { httpUrl, imageUrl, optionalText } from '../model/content-url';
 import type {
   ContentEntry,
   ContentKind,
   ContentSummary,
 } from '../model/mdx-content';
 
-async function getContent(contentKind: ContentKind): Promise<ContentEntry[]> {
+export async function getContentEntries(
+  contentKind: ContentKind,
+): Promise<ContentEntry[]> {
   const contentDirectory = path.join(
     process.cwd(),
     'page',
@@ -64,6 +67,12 @@ async function getContent(contentKind: ContentKind): Promise<ContentEntry[]> {
                 (tag): tag is string => typeof tag === 'string',
               )
             : [],
+          image: imageUrl(frontmatter.image),
+          github: httpUrl(frontmatter.github),
+          website: httpUrl(frontmatter.website),
+          period: optionalText(frontmatter.period),
+          projectType: optionalText(frontmatter.projectType),
+          role: optionalText(frontmatter.role),
           body,
         };
       }),
@@ -89,22 +98,23 @@ async function getContent(contentKind: ContentKind): Promise<ContentEntry[]> {
 }
 
 export async function getContentEntry(contentKind: ContentKind, slug: string) {
-  const entries = await getContent(contentKind);
+  const entries = await getContentEntries(contentKind);
   return entries.find((entry) => entry.slug === slug);
 }
 
 export async function getContentSummaries(
   contentKind: ContentKind,
 ): Promise<ContentSummary[]> {
-  const contentEntries = await getContent(contentKind);
+  const contentEntries = await getContentEntries(contentKind);
   return contentEntries.map(
-    ({ slug, title, description, date, tags, category }) => ({
+    ({ slug, title, description, date, tags, category, image }) => ({
       slug,
       title,
       description,
       date,
       tags,
       category,
+      image,
     }),
   );
 }

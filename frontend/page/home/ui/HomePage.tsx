@@ -23,12 +23,12 @@ export function HomePage({ contentErrors }: HomePageProps) {
           <div className="flex items-baseline justify-between gap-4">
             <h2
               id={`home-${kind}`}
-              className="text-xl leading-[1.3] font-bold tracking-tight text-graphite"
+              className="text-21 font-bold text-graphite"
             >
               {title}
             </h2>
             <Link
-              className="group inline-flex min-h-9 shrink-0 items-center gap-1 text-sm font-medium text-ash hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="group inline-flex min-h-9 shrink-0 items-center gap-1 text-15 font-medium text-ash hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               href={`/${kind}`}
               aria-label={`${title} 전체 보기`}
             >
