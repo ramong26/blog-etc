@@ -28,7 +28,7 @@ frontend/
 | 화면 | 변경할 위치 |
 | --- | --- |
 | [Home](page/home/) | 최근 콘텐츠의 제목·개수는 [content-sections.ts](page/home/model/content-sections.ts), 화면은 `ui/` |
-| [Posts](page/posts/) | 목록과 분야 선택은 `PostsPage.tsx`, 상세는 `PostDetailPage.tsx`, 분야 값 변환은 [getPostCategory.ts](page/posts/model/getPostCategory.ts) |
+| [Posts](page/posts/) | 목록과 분야 선택은 `PostsPage.tsx`, 상세는 `PostDetailPage.tsx`, 홈과 공유하는 분야 값 변환은 [post-category.ts](shared/model/post-category.ts) |
 | [Notes](page/notes/) | 노트 목록은 `NotesPage.tsx`, 상세는 `NoteDetailPage.tsx` |
 | [Projects](page/projects/) | 프로젝트 목록은 `ProjectsPage.tsx`, 상세는 `ProjectDetailPage.tsx` |
 

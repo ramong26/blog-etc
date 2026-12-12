@@ -3,10 +3,12 @@
 import { useState } from 'react';
 
 import { useContentSummaries } from '@/shared/hooks/useContentSummaries';
+import {
+  getPostCategory,
+  postCategories,
+  type PostCategory,
+} from '@/shared/model/post-category';
 import { ContentEntryLink } from '@/shared/ui';
-
-import { getPostCategory } from '../model/getPostCategory';
-import { postCategories, type PostCategory } from '../model/post-category';
 
 const categoryOptions = [
   { value: undefined, label: 'All' },

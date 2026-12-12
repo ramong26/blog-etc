@@ -1,11 +1,8 @@
 import Link from 'next/link';
-import { Suspense } from 'react';
 
-import { EmailIcon, GithubIcon, LinkedinIcon } from '@/shared/icons';
 import type { ContentKind } from '@/shared/model/mdx-content';
 
 import { contentSections } from '../model/content-sections';
-import { githubProfileUrl } from '../model/getGithubProfile';
 import { GithubProfile } from './GithubProfile';
 import { HomeContentList } from './HomeContentList';
 
@@ -15,57 +12,27 @@ interface HomePageProps {
 
 export function HomePage({ contentErrors }: HomePageProps) {
   return (
-    <div className="flex flex-col gap-16 sm:gap-20">
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-heading-sm font-semibold text-ink-black">
-            김수연
-          </h1>
-          <span className="text-body text-ash">개발자</span>
-        </div>
-        <p className="text-body leading-relaxed text-ash">언젠가 짱이 될거야</p>
-        <Suspense
-          fallback={
-            <p role="status" className="text-caption text-ash">
-              GitHub 기여 내역을 불러오는 중입니다.
-            </p>
-          }
-        >
-          <GithubProfile />
-        </Suspense>
-        <div className="flex items-center gap-4">
-          <Link
-            href={githubProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <GithubIcon className="h-5 w-5 text-ash" />
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/ramong26"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <LinkedinIcon className="h-5 w-5 text-ash" />
-          </Link>
-          <Link href="mailto:rlatndus21049@gmail.com" aria-label="Email">
-            <EmailIcon className="h-5 w-5 text-ash" />
-          </Link>
-        </div>
-      </section>
+    <div id="blog-home" className="flex flex-col gap-12 break-keep sm:gap-16">
+      <GithubProfile />
       {contentSections.map(({ kind, title, limit }) => (
-        <section key={kind} className="flex flex-col gap-5">
+        <section
+          key={kind}
+          aria-labelledby={`home-${kind}`}
+          className="flex flex-col gap-2"
+        >
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-subheading font-semibold text-graphite">
-              # {title}
+            <h2
+              id={`home-${kind}`}
+              className="text-xl leading-[1.3] font-bold tracking-tight text-graphite"
+            >
+              {title}
             </h2>
             <Link
-              className="text-caption text-ash hover:text-signal-blue"
+              className="group inline-flex min-h-9 shrink-0 items-center gap-1 text-sm font-medium text-ash hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               href={`/${kind}`}
+              aria-label={`${title} 전체 보기`}
             >
-              View all →
+              전체 보기 <span aria-hidden="true" className="inline-block motion-safe:group-hover:animate-[home-arrow-bounce_450ms_ease-in-out]">→</span>
             </Link>
           </div>
           {contentErrors[kind] ? (

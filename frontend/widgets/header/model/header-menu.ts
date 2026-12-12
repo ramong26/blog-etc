@@ -7,10 +7,6 @@ import { ROUTES } from '@/shared/constants/route';
  */
 export const HEADER_MENU = [
   {
-    label: 'Home',
-    href: ROUTES.HOME,
-  },
-  {
     label: 'Posts',
     href: ROUTES.POSTS,
   },
@@ -27,6 +23,3 @@ export const HEADER_MENU = [
     href: ROUTES.RESUME,
   },
 ];
-
-export type HeaderMenuType = typeof HEADER_MENU;
-export type HeaderMenuItemType = HeaderMenuType[number];

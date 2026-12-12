@@ -6,3 +6,8 @@ export const postCategories = [
 ] as const;
 
 export type PostCategory = (typeof postCategories)[number]['value'];
+
+export function getPostCategory(value: string | undefined): PostCategory {
+  const category = value?.trim().toLowerCase();
+  return postCategories.find(({ value }) => value === category)?.value ?? 'etc';
+}

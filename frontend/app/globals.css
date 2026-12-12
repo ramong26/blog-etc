@@ -10,6 +10,10 @@ body {
   font-family: var(--font-af);
 }
 
+@keyframes home-arrow-bounce {
+  50% { transform: translateX(5px); }
+}
+
 .mdx-body {
   line-height: 1.8;
   overflow-wrap: anywhere;

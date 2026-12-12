@@ -7,18 +7,13 @@ import { FOOTER_LINKS } from '../model/footer-links';
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-mist bg-ink-black">
-      <div
-        className={cn(
-          'mx-auto flex h-fit w-full max-w-3xl flex-col items-center gap-6 px-4 py-10',
-          'sm:flex-row sm:items-end sm:justify-between sm:px-0',
-        )}
-      >
-        <p className="flex h-10 items-center justify-center text-center text-subheading text-linen">
+      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-6 sm:px-6 sm:py-8">
+        <p className="text-sm font-medium text-mist">
           © {new Date().getFullYear()} Blog Etc.
         </p>
 
         <nav aria-label="소셜 링크">
-          <ul className="flex items-center gap-4">
+          <ul className="flex items-center gap-1">
             {FOOTER_LINKS.map(({ href, label, icon: Icon }) => (
               <li key={label}>
                 <Link
@@ -29,12 +24,11 @@ export function Footer() {
                   }
                   aria-label={label}
                   className={cn(
-                    'flex h-10 w-10 items-center justify-center rounded-md text-linen transition-all duration-150',
-                    'hover:scale-120',
-                    'focus-visible:ring-signal-blue focus-visible:outline-none',
+                    'flex size-11 items-center justify-center rounded-md text-mist hover:text-paper',
+                    'focus-visible:outline-2 focus-visible:outline-signal-blue',
                   )}
                 >
-                  <Icon aria-hidden="true" className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="size-[18px]" />
                 </Link>
               </li>
             ))}
