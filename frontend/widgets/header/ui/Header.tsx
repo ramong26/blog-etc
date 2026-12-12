@@ -3,49 +3,36 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { cn } from '@/shared/lib/cn';
+import { ROUTES } from '@/shared/constants/route';
 
-import {
-  HEADER_MENU,
-  HeaderMenuItemType,
-  HeaderMenuType,
-} from '../model/header-menu';
+import { HEADER_MENU } from '../model/header-menu';
 
 export function Header() {
-  return (
-    <header className="sticky top-0 z-50 mx-auto flex w-full max-w-3xl bg-white px-4 py-4 transition-all duration-200 sm:px-0">
-      <nav className="flex w-full min-w-0 items-center gap-2 whitespace-nowrap">
-        <HeaderMenu item={HEADER_MENU} />
-      </nav>
-    </header>
-  );
-}
-
-interface HeaderMenuProps {
-  item: HeaderMenuType;
-}
-function HeaderMenu({ item }: HeaderMenuProps) {
   const pathName = usePathname();
 
   return (
-    <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {item.map((menuItem: HeaderMenuItemType) => (
+    <header className="sticky top-0 z-50 border-b border-mist bg-parchment/95 backdrop-blur-md">
+      <div className="mx-auto flex min-h-14 w-full max-w-3xl flex-wrap items-center justify-between gap-x-2 px-4 sm:min-h-16 sm:px-6">
         <Link
-          key={menuItem.href + menuItem.label}
-          href={menuItem.href}
-          className={cn(
-            'relative text-center text-body transition-all duration-200',
-            'before:absolute before:right-2 before:bottom-0 before:left-2 before:h-px before:origin-left before:scale-x-0 before:bg-dusk before:transition-transform before:duration-200 hover:before:scale-x-100 focus-visible:before:scale-x-100 md:before:right-3 md:before:left-3',
-            'hover:text-dusk focus-visible:text-dusk focus-visible:ring-2',
-            'shrink-0 px-2 py-1.5 md:px-3 md:py-2',
-            pathName === menuItem.href
-              ? 'font-semibold text-twilight'
-              : 'font-medium text-ash',
-          )}
+          href={ROUTES.HOME}
+          aria-current={pathName === ROUTES.HOME ? 'page' : undefined}
+          className="flex min-h-11 items-center text-base font-bold tracking-tight whitespace-nowrap text-ink-black focus-visible:outline-2 focus-visible:outline-blue-700"
         >
-          {menuItem.label}
+          Blog Etc.
         </Link>
-      ))}
-    </div>
+        <nav aria-label="주요 메뉴" className="flex flex-wrap items-center">
+          {HEADER_MENU.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathName === href ? 'page' : undefined}
+              className="relative flex min-h-11 items-center px-1.5 text-[13px] font-medium text-ash before:absolute before:right-1.5 before:bottom-1 before:left-1.5 before:h-px before:origin-left before:scale-x-0 before:bg-dusk motion-safe:before:transition-transform motion-safe:before:duration-200 hover:text-ink-black hover:before:scale-x-100 focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:before:scale-x-100 aria-[current=page]:font-semibold aria-[current=page]:text-ink-black sm:px-2.5 sm:text-body-sm sm:before:right-2.5 sm:before:left-2.5"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }

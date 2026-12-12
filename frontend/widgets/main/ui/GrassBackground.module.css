@@ -1,0 +1,166 @@
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowSide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(16.5%, max(0px, calc((100% - 864px) / 2)));
+  overflow: hidden;
+}
+.left {
+  left: 0;
+}
+.right {
+  right: 0;
+}
+.flake {
+  position: absolute;
+  top: -24px;
+  border-radius: 2px;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.fallA {
+  animation-name: fallA;
+}
+.fallB {
+  animation-name: fallB;
+}
+.fallC {
+  animation-name: fallC;
+}
+.fallD {
+  animation-name: fallD;
+}
+
+.pile {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+@media (min-width: 5201px) {
+  .pile {
+    background: repeating-linear-gradient(
+        90deg,
+        #93c5fd 0 10px,
+        transparent 10px 13px
+      )
+      bottom / 100% 10px no-repeat;
+  }
+}
+.column {
+  display: flex;
+  flex: none;
+  width: 10px;
+  flex-direction: column;
+  gap: 3px;
+}
+.column span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+@keyframes fallA {
+  0% {
+    top: -24px;
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(14px) rotate(20deg);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 44px);
+    transform: translateX(-6px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fallB {
+  0% {
+    top: -24px;
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-16px) rotate(-25deg);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 44px);
+    transform: translateX(8px) rotate(-40deg);
+    opacity: 0;
+  }
+}
+@keyframes fallC {
+  0% {
+    top: -24px;
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(10px) rotate(-10deg);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 44px);
+    transform: translateX(22px) rotate(15deg);
+    opacity: 0;
+  }
+}
+@keyframes fallD {
+  0% {
+    top: -24px;
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-8px) rotate(30deg);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 44px);
+    transform: translateX(-20px) rotate(60deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .flake {
+    display: none;
+  }
+}
