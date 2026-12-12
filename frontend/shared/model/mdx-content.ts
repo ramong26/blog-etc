@@ -7,10 +7,16 @@ export interface ContentSummary {
   date: string;
   tags: string[];
   category?: string;
+  image?: string;
 }
 
 export interface ContentEntry extends ContentSummary {
   body: string;
+  github?: string;
+  website?: string;
+  period?: string;
+  projectType?: string;
+  role?: string;
 }
 
 export const contentQueryKeys = {
