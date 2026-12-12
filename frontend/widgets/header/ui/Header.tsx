@@ -16,7 +16,7 @@ export function Header() {
         <Link
           href={ROUTES.HOME}
           aria-current={pathName === ROUTES.HOME ? 'page' : undefined}
-          className="flex min-h-11 items-center text-base font-bold tracking-tight whitespace-nowrap text-ink-black focus-visible:outline-2 focus-visible:outline-blue-700"
+          className="flex min-h-11 items-center text-15 font-bold whitespace-nowrap text-ink-black focus-visible:outline-2 focus-visible:outline-blue-700"
         >
           Blog Etc.
         </Link>
@@ -26,7 +26,7 @@ export function Header() {
               key={href}
               href={href}
               aria-current={pathName === href ? 'page' : undefined}
-              className="relative flex min-h-11 items-center px-1.5 text-[13px] font-medium text-ash before:absolute before:right-1.5 before:bottom-1 before:left-1.5 before:h-px before:origin-left before:scale-x-0 before:bg-dusk motion-safe:before:transition-transform motion-safe:before:duration-200 hover:text-ink-black hover:before:scale-x-100 focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:before:scale-x-100 aria-[current=page]:font-semibold aria-[current=page]:text-ink-black sm:px-2.5 sm:text-body-sm sm:before:right-2.5 sm:before:left-2.5"
+              className="relative flex min-h-11 items-center px-1.5 text-12 font-medium text-ash before:absolute before:right-1.5 before:bottom-1 before:left-1.5 before:h-px before:origin-left before:scale-x-0 before:bg-dusk motion-safe:before:transition-transform motion-safe:before:duration-200 hover:text-ink-black hover:before:scale-x-100 focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:before:scale-x-100 aria-[current=page]:text-ink-black sm:px-2.5 sm:text-15 sm:before:right-2.5 sm:before:left-2.5"
             >
               {label}
             </Link>
