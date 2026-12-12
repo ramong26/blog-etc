@@ -1,6 +1,7 @@
 import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
 import { Main } from '@/widgets/main';
+import { GrassBackground } from '@/widgets/main/ui/GrassBackground';
 
 import QueryProvider from '../provider/MainProvider';
 
@@ -11,7 +12,10 @@ export default function MainLayout({ children }: MainLayoutProps) {
   return (
     <QueryProvider>
       <Header />
-      <Main>{children}</Main>
+      <div className="relative flex flex-1 flex-col overflow-hidden">
+        <GrassBackground />
+        <Main>{children}</Main>
+      </div>
       <Footer />
     </QueryProvider>
   );
