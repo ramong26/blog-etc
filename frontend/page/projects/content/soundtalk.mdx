@@ -1,0 +1,35 @@
+---
+title: Soundtalk
+description: Spotify 트랙 정보와 아티스트 인터뷰를 한곳에서 볼 수 있는 음악 웹 서비스
+date: 2026-12-13
+tags: [Next.js, TypeScript, Redis, Spotify API]
+draft: false
+image: https://github.com/user-attachments/assets/ef36fbf4-333c-48b9-82c2-35129834a7a6
+github: https://github.com/ramong26/Soundtalk
+website: https://music-charts.vercel.app/
+period: 2025.06 – 2025.11
+projectType: 개인 프로젝트
+role: 서비스 기획 · 프론트엔드 개발 · 데이터 조회 성능 개선
+---
+
+좋아하게 된 아티스트의 인터뷰를 찾아 여러 사이트를 오가는 일이 잦았다. Spotify에서 듣던 곡을 출발점으로 트랙과 앨범 정보를 확인하고, 아티스트 인터뷰까지 이어서 볼 수 있도록 Soundtalk를 만들었다. 트랙 상세에서는 같은 데이터를 얼마나 자주 다시 가져오는지, 플레이리스트에서는 첫 화면에 어느 범위까지 가져와야 하는지를 각각 살폈다.
+
+## 트랙 상세에서 Spotify 요청을 반복하는 문제
+
+트랙 상세는 먼저 Spotify에서 트랙을 조회하고, 그 응답에 앨범 ID가 있으면 앨범 정보를 이어서 조회한다. 두 번째 요청은 첫 응답에 의존한다. 같은 트랙을 다시 열어도 이 흐름을 반복하면 외부 API 응답을 다시 기다리게 된다.
+
+```text
+변경 전   트랙 상세 → Spotify 트랙 조회 → Spotify 앨범 조회
+변경 후   트랙 상세 → Redis 조회 → 적중 시 저장된 응답 반환
+                               → 미스 시 Spotify 조회 후 Redis에 저장
+```
+
+트랙 상세에서 함께 쓰는 트랙과 앨범 응답을 트랙 ID별로 묶어 Redis에 저장했다. 캐시가 적중하면 Spotify 요청을 건너뛴다. 캐시가 비었거나 저장된 값을 읽을 수 없으면 Spotify에서 다시 조회한다. 앨범 조회에 실패해도 이미 가져온 트랙 데이터는 반환한다.
+
+캐시 만료 시간은 하루로 설정했다. 만료 전까지는 반복 조회 비용을 줄일 수 있고, 그만큼 Spotify의 변경 내용이 화면에 반영되기까지 시간이 걸릴 수 있다. 당시 README에 기록한 트랙 상세 응답 시간은 **약 600ms에서 120ms**로 줄었다. [트랙 조회 코드](https://github.com/ramong26/Soundtalk) · [Redis 캐싱 작업 기록](https://velog.io/@ramong26/Redis%EB%A1%9C-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%BA%90%EC%8B%B1%EC%9D%84-%ED%95%B4%EB%B3%B4%EC%9E%90)
+
+## 플레이리스트는 첫 화면에 필요한 인터뷰부터 조회
+
+플레이리스트를 열 때 모든 트랙의 아티스트 인터뷰를 동시에 요청하면, 곡이 많을수록 응답을 처리하고 화면 상태를 갱신하는 작업이 초기에 몰린다. 같은 아티스트가 여러 곡에 등장하면 중복 요청도 생긴다.
+
+트랙에서 첫 아티스트 이름을 모아 중복을 제거한 뒤, 다섯 명씩 나눴다. 처음에는 첫 묶음을 조회하고, `IntersectionObserver`가 목록 하단을 감지할 때 다음 묶음을 가져온다. 이렇게 첫 화면에서 처리하는 데이터의 범위를 줄였다. 당시 Lighthouse Performance 점수는 **70점에서 89점**으로 올랐다. [Lighthouse 개선 과정](https://velog.io/@ramong26/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-lighthouse-%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0-1%ED%8E%B8)
