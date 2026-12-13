@@ -4,6 +4,7 @@ import {
   Fragment,
   isValidElement,
   type HTMLAttributes,
+  type ComponentProps,
   type ReactNode,
 } from 'react';
 
@@ -15,6 +16,7 @@ import { MdxCodeBlock } from './MdxCodeBlock';
 
 interface MdxBodyProps {
   source: string;
+  components?: ComponentProps<Awaited<ReturnType<typeof evaluate>>['default']>['components'];
 }
 
 function isBundledLanguage(
@@ -69,8 +71,8 @@ async function MdxPre({
   );
 }
 
-export async function MdxBody({ source }: MdxBodyProps) {
+export async function MdxBody({ source, components }: MdxBodyProps) {
   const { default: Body } = await evaluate(source, runtime);
 
-  return <Body components={{ pre: MdxPre }} />;
+  return <Body components={{ pre: MdxPre, ...components }} />;
 }

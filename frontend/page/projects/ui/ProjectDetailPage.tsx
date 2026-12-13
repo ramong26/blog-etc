@@ -5,7 +5,11 @@ import { notFound } from 'next/navigation';
 import { GithubIcon } from '@/shared/icons';
 import { formatDateWithDots } from '@/shared/lib/formatDateWithDots';
 import { getContentEntry } from '@/shared/lib/getMdxContent';
+import { DisclosureContent, DisclosureRoot, DisclosureTrigger } from '@/shared/ui';
 import { MdxBody } from '@/shared/ui/MdxBody';
+
+import { ArchitectureDiagram } from './ArchitectureDiagram';
+import styles from './ProjectDetailPage.module.css';
 
 interface ProjectDetailPageProps {
   slug: string;
@@ -22,17 +26,19 @@ export async function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
         href="/projects"
         className="inline-flex min-h-11 items-center gap-1.5 text-15 font-medium text-ash hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
-        <span aria-hidden="true">←</span> All Projects
+        <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 12H5m7 7-7-7 7-7" />
+        </svg> All Projects
       </Link>
-      <header className="flex flex-col gap-3.5 pt-6 pb-7">
-        <h1 className="text-30 font-bold break-words text-ink-black sm:text-40">
+      <header className="flex flex-col gap-3.5 pt-6 pb-8">
+        <h1 className="text-30 font-bold break-words text-ink-black sm:text-44">
           {entry.title}
         </h1>
         {entry.description && (
           <p className="text-18 break-words text-ash">{entry.description}</p>
         )}
         {(entry.github || entry.website) && (
-          <div className="mt-1 flex flex-wrap gap-2">
+          <div className="mt-1.5 flex flex-wrap gap-2">
             {entry.github && (
               <a
                 href={entry.github}
@@ -78,7 +84,7 @@ export async function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
         entry.projectType ||
         entry.role ||
         entry.tags.length > 0) && (
-        <dl className="mt-7 border-t border-mist">
+        <dl className="mt-8 border-t border-mist">
           {(entry.period || entry.date) && (
             <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-[#eceee9] py-3">
               <dt className="text-15 font-semibold text-ash">
@@ -124,15 +130,25 @@ export async function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
           )}
         </dl>
       )}
-      <div className="mdx-body mt-14 text-18 text-graphite [interpolate-size:allow-keywords] [&_details]:mt-6 [&_details::details-content]:h-0 [&_details::details-content]:overflow-hidden [&_details::details-content]:transition-[height,content-visibility] [&_details::details-content]:[transition-behavior:allow-discrete] [&_details::details-content]:duration-300 motion-reduce:[&_details::details-content]:duration-0 [&_details[open]::details-content]:h-auto [&_h2]:mt-14 [&_h2]:text-24 [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:text-21 [&_h3]:font-bold [&_img]:rounded-xl [&_summary]:min-h-11 [&_summary]:cursor-pointer [&_summary]:text-15 [&_summary]:font-semibold [&_summary:focus-visible]:outline-2 [&_summary:focus-visible]:outline-blue-500 [&_summary:hover]:text-blue-700 [&_video]:max-w-full [&_video]:rounded-xl">
-        <MdxBody source={entry.body} />
+      <div className={styles.body}>
+        <MdxBody
+          source={entry.body}
+          components={{
+            ArchitectureDiagram,
+            DisclosureRoot,
+            DisclosureTrigger,
+            DisclosureContent,
+          }}
+        />
       </div>
-      <div className="mt-14 border-t border-mist pt-6">
+      <div className="mt-16 border-t border-mist pt-5">
         <Link
           href="/projects"
           className="inline-flex min-h-11 items-center gap-1.5 text-15 font-medium text-ash hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          <span aria-hidden="true">←</span> All Projects
+          <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 12H5m7 7-7-7 7-7" />
+        </svg> All Projects
         </Link>
       </div>
     </article>

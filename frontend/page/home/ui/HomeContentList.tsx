@@ -66,11 +66,11 @@ function HomeProject({ entry, href }: HomeEntryProps) {
     >
       <div
         aria-hidden="true"
-        className="grid aspect-[16/10] place-items-center bg-[#eef1ed] text-48 font-semibold text-ash/45"
+        className="relative grid aspect-[16/10] w-full shrink-0 place-items-center overflow-hidden bg-[#eef1ed] text-48 font-semibold text-ash/45"
       >
         {entry.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={entry.image} alt="" className="size-full object-cover" />
+          <img src={entry.image} alt="" className="absolute inset-0 size-full object-cover" />
         ) : (
           entry.title.trim().slice(0, 1).toUpperCase()
         )}

@@ -1,0 +1,109 @@
+@reference "../../../app/globals.css";
+
+.body {
+  @apply text-18 text-graphite;
+  overflow-wrap: anywhere;
+}
+
+.body :global(.project-section) {
+  margin-top: 5rem;
+}
+
+.body :global(.project-kicker) {
+  @apply mb-2 text-12 font-bold tracking-[0.08em] text-blue-700;
+}
+
+.body h2 {
+  @apply mb-5 text-27 font-bold text-ink-black;
+}
+
+.body :global(.project-section) > p:not(:global(.project-kicker)) {
+  margin-bottom: 1.125rem;
+}
+
+.body :global(.project-tech) > div {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding-block: 1rem;
+  border-top: 1px solid #eceee9;
+  @apply text-15;
+}
+
+.body :global(.project-tech) dt {
+  @apply font-bold text-ink-black;
+}
+
+.body :global(.project-case) {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 20px;
+  padding: 44px 0 8px;
+  border-top: 1px solid var(--color-mist);
+}
+
+.body :global(.project-case-number) {
+  @apply text-18 font-bold tabular-nums text-blue-500;
+}
+
+.body h3 {
+  @apply text-24 font-bold text-ink-black;
+}
+
+.body h4 {
+  @apply text-15 font-bold text-ash;
+}
+
+.body h4:nth-of-type(2),
+.body h4:nth-of-type(3) {
+  @apply text-blue-700;
+}
+
+.body :global(.project-case-content) ul {
+  display: grid;
+  gap: 6px;
+  list-style: disc;
+  padding-inline-start: 20px;
+}
+
+.body :not(pre) > code {
+  @apply rounded-[5px] border border-[#e3e7eb] bg-[#f6f8fa] px-1.5 py-0.5 text-15 text-[#1f2328];
+}
+
+.body img {
+  @apply my-2 rounded-xl border border-mist;
+}
+
+.body :global(.project-case-links) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  @apply text-18;
+}
+
+.body :global(.project-case-links) > span {
+  @apply text-15 font-bold text-ash;
+}
+
+.body :global(.project-case-links) a {
+  @apply inline-flex min-h-9 items-center font-medium text-blue-700 hover:underline;
+}
+
+@media (width < 640px) {
+  .body :global(.project-tech) > div,
+  .body :global(.project-case) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body :global(.project-case) {
+    gap: 6px;
+  }
+
+  .body :global(.project-case) h3,
+  .body :global(.project-case-content) {
+    margin-bottom: 14px;
+  }
+}
