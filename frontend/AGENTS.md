@@ -13,7 +13,7 @@
 | [프로젝트 README](../README.md) | 블로그의 목표와 공개 범위 |
 | [프론트엔드 README](README.md) | Next.js 실행, 빌드와 GitHub 환경 변수 |
 | [DESIGN.md](DESIGN.md) | 색상, 타이포그래피, 간격을 포함한 디자인 기준 |
-| [MDX 작성 안내](MDX.md) | 페이지별 원본 위치, 파일 이름, frontmatter와 Posts 분야 |
+| [MDX 작성 안내](MDX.md) | 페이지별 원본 위치, 파일 이름, frontmatter와 Posts 분야. 글 작성·수정 전 [검색과 글 구성](MDX.md#검색과-글-구성) 확인 |
 | [RULES.md](RULES.md) | 브랜치, 커밋, 리뷰와 병합 규칙 |
 | [PR 템플릿](../.github/PULL_REQUEST_TEMPLATE.md) | PR 설명에 넣을 항목 |
 
