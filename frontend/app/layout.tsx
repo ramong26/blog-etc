@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 
+import { siteTitle } from '@/shared/constants/site';
+import { metadataBase } from '@/shared/lib/contentMetadata';
+
 import './globals.css';
 
 const pretendard = localFont({
@@ -30,7 +33,8 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Blog Etc.',
+  metadataBase,
+  title: { default: siteTitle, template: '%s | ' + siteTitle },
   description: '개발 글, 메모, 프로젝트 기록을 남기는 개인 블로그입니다.',
 };
 

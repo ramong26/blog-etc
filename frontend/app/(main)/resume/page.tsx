@@ -1,3 +1,11 @@
+import { pageMetadata } from '@/shared/lib/contentMetadata';
+
+export const metadata = pageMetadata(
+  '이력서',
+  '개발 경험과 기술 이력을 소개합니다.',
+  '/resume',
+);
+
 export default function Resume() {
   return (
     <section className="space-y-8">
