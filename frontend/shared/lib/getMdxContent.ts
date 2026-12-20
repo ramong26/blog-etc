@@ -2,6 +2,7 @@ import 'server-only';
 
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { cache } from 'react';
 
 import matter from 'gray-matter';
 
@@ -12,7 +13,9 @@ import type {
   ContentSummary,
 } from '../model/mdx-content';
 
-export async function getContentEntries(
+export const getContentEntries = cache(readContentEntries);
+
+async function readContentEntries(
   contentKind: ContentKind,
 ): Promise<ContentEntry[]> {
   const contentDirectory = path.join(
@@ -21,7 +24,9 @@ export async function getContentEntries(
     contentKind,
     'content',
   );
+
   let contentFileNames: string[];
+
   try {
     contentFileNames = await readdir(contentDirectory);
   } catch (error) {

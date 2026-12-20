@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 426" width="680" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">HTML 커밋 두 건의 전체 입력 추정치</title>
+  <desc id="desc">359줄은 12,147토큰, 331줄은 41,300,452토큰이다. 331줄에서 긴 줄을 축약하면 23,417토큰으로 추정된다.</desc>
+  <rect width="680" height="426" rx="16" fill="#f4f6fa"/>
+  <g font-family="Pretendard, Malgun Gothic, sans-serif" fill="#17283d">
+    <text x="30" y="44" font-size="26" font-weight="700">28줄 적어도 입력은 약 3,400배</text>
+    <text x="30" y="78" font-size="19" fill="#495b74">전체 입력 추정치 · 눈금 한 칸마다 10배</text>
+    <path d="M140 108V342M265 108V342M390 108V342M515 108V342M640 108V342" stroke="#c6cedb" stroke-dasharray="4 4"/>
+    <path d="M140 147H640M140 223H640M140 306H640" stroke="#d7dfe9" stroke-width="2"/>
+    <g font-size="21" font-weight="700">
+      <text x="30" y="154">359줄</text>
+      <text x="30" y="230">331줄</text>
+      <text x="30" y="301">331줄</text>
+      <text x="30" y="326" font-size="17" font-weight="400">긴 줄 축약</text>
+      <circle cx="150.6" cy="147" r="9" fill="#3164bb"/>
+      <text x="171" y="137" fill="#214f9e">12,147</text>
+      <circle cx="592" cy="223" r="9" fill="#bf4b21"/>
+      <text x="574" y="212" text-anchor="end" fill="#a23812">41,300,452</text>
+      <path d="M592 239V263Q592 271 584 271H194" fill="none" stroke="#147667" stroke-width="2.5"/>
+      <path d="M204 264L192 271L204 278" fill="none" stroke="#147667" stroke-width="2.5"/>
+      <circle cx="186.2" cy="306" r="9" fill="#147667"/>
+      <text x="206" y="329" fill="#096352">23,417</text>
+    </g>
+    <g text-anchor="middle" font-size="18" fill="#495b74">
+      <text x="140" y="366">1만</text><text x="265" y="366">10만</text>
+      <text x="390" y="366">100만</text><text x="515" y="366">1천만</text><text x="640" y="366">1억</text>
+    </g>
+    <text x="30" y="404" font-size="18" fill="#495b74">8B 기준 추정 토큰 수 · 331줄 중 106개 줄을 축약한 시험</text>
+  </g>
+</svg>

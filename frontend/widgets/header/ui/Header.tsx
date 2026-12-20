@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { ROUTES } from '@/shared/constants/route';
+import { siteTitle } from '@/shared/constants/site';
 
 import { HEADER_MENU } from '../model/header-menu';
 
@@ -18,7 +19,7 @@ export function Header() {
           aria-current={pathName === ROUTES.HOME ? 'page' : undefined}
           className="flex min-h-11 items-center text-15 font-bold whitespace-nowrap text-ink-black focus-visible:outline-2 focus-visible:outline-blue-700"
         >
-          Blog Etc.
+          {siteTitle}
         </Link>
         <nav aria-label="주요 메뉴" className="flex flex-wrap items-center">
           {HEADER_MENU.map(({ href, label }) => (
